@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>망가진 세계에서 우리는 · 독서토론 길잡이</title>
+<style>
+:root{
+  --paper:#f6f2e7; --card:#fffaf0; --ink:#1e1b17; --soft:#5d564b; --line:#d9cfbd;
+  --rust:#b83e24; --ochre:#96690f; --teal:#1c6360; --mark:#f6dc8c;
+  --serif:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo","Batang",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#161412; --card:#201d19; --ink:#ece5d8; --soft:#a79f90; --line:#3a352d;
+    --rust:#ff7d5c; --ochre:#e0ae45; --teal:#5cc2bb; --mark:#5c4a12;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.75; word-break:keep-all; overflow-wrap:anywhere}
+a{color:var(--rust)}
+h1,h2,h3{font-family:var(--serif); line-height:1.3; text-wrap:balance; margin:0}
+.wrap{max-width:920px; margin:0 auto; padding:0 22px}
+.eyebrow{font-size:13px; letter-spacing:.14em; color:var(--soft); font-weight:600}
+
+/* images */
+img{max-width:100%; height:auto; display:block}
+.art{mix-blend-mode:multiply}
+.hero-grid{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr); gap:10px 28px; align-items:center}
+.hero-art{margin:0 -22px 0 0}
+.hero-art img{mix-blend-mode:normal; -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent); -webkit-mask-composite:source-in; mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent); mask-composite:intersect}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-art{margin:6px -10px -6px; order:2}}
+.key img{width:104px; height:104px; object-fit:cover; border-radius:50%; mix-blend-mode:normal; margin:4px 0 8px}
+.part-h img{width:52px; height:52px; object-fit:cover; border-radius:50%; mix-blend-mode:normal; align-self:center; margin:-6px 0}
+.withico{display:grid; grid-template-columns:1fr 104px; gap:14px; align-items:start}
+.withico img{width:104px}
+.idea-h{display:flex; align-items:center; gap:14px; margin:36px 0 12px}
+.idea-h h3{font-size:22px}
+.idea-h img{width:74px; flex:none}
+.bookintro{display:grid; grid-template-columns:minmax(150px,210px) 1fr; gap:30px; align-items:center; margin:22px 0 38px}
+.bookintro .cover{display:block; transform:rotate(-2deg); box-shadow:0 14px 30px rgba(60,20,10,.28), 0 2px 6px rgba(0,0,0,.2); border-radius:3px; overflow:hidden; transition:transform .2s}
+.bookintro .cover:hover{transform:rotate(0) scale(1.02)}
+.bookintro .tagline{font-family:var(--serif); font-weight:800; font-size:clamp(22px,3.6vw,30px); line-height:1.4; margin:0 0 10px; color:var(--rust)}
+.bookintro p{margin:.5em 0; max-width:56ch}
+@media (max-width:560px){.bookintro{grid-template-columns:1fr; justify-items:start}.bookintro .cover{width:170px}}
+.onepage{margin:0 0 34px; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+.onepage a{display:block; background:#f8f3e7}
+.onepage figcaption{padding:12px 18px 14px; font-size:14.5px; color:var(--soft); border-top:1px solid var(--line)}
+@media (prefers-color-scheme:dark){
+  .art{mix-blend-mode:normal; border-radius:14px}
+  .hero-art .art{border-radius:18px}
+  .idea-h img,.withico img{border-radius:12px}
+}
+/* nav */
+nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--paper) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+nav .wrap{display:flex; gap:4px; overflow-x:auto; padding-top:8px; padding-bottom:8px; scrollbar-width:none}
+nav a{flex:none; text-decoration:none; color:var(--soft); font-size:14px; padding:6px 11px; border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--card); color:var(--ink)}
+
+/* hero */
+header.hero{padding:64px 0 44px; border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(38px,6.4vw,66px); font-weight:900; letter-spacing:-.02em; margin:14px 0 10px}
+.broken{display:inline-block; position:relative; color:var(--rust); transform:rotate(-2.5deg) translateY(4px)}
+.broken::after{content:""; position:absolute; left:-4%; right:-4%; top:54%; height:3px; background:var(--paper); transform:rotate(-7deg)}
+.hero .sub{font-family:var(--serif); font-size:clamp(17px,2.6vw,21px); color:var(--soft)}
+.facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:0; margin-top:34px; border:1px solid var(--line); border-radius:14px; background:var(--card); overflow:hidden}
+.facts div{padding:16px 18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); margin:0 -1px -1px 0}
+.facts dt{font-size:12.5px; color:var(--soft); letter-spacing:.08em; font-weight:600}
+.facts dd{margin:2px 0 0; font-weight:600; font-size:16.5px; line-height:1.45}
+.facts dd small{display:block; font-weight:400; color:var(--soft); font-size:13.5px}
+#dday{display:inline-block; margin-top:22px; background:var(--ink); color:var(--paper); padding:5px 14px; border-radius:99px; font-size:14px; font-weight:600}
+
+section{padding:56px 0; border-bottom:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(26px,4.4vw,36px); font-weight:800; margin:6px 0 8px}
+.lede{color:var(--soft); max-width:62ch; margin:0 0 26px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px}
+.card h3{font-size:19px; margin-bottom:8px}
+.card p{margin:.4em 0}
+.card ul{margin:.4em 0; padding-left:1.15em}
+.src{font-size:13px; color:var(--soft)}
+mark{background:var(--mark); color:inherit; padding:0 .2em; border-radius:3px}
+
+/* checklist */
+.check{list-style:none; padding:0; margin:0}
+.check li{border-top:1px solid var(--line)}
+.check li:first-child{border-top:0}
+.check label{display:flex; gap:12px; padding:11px 0; cursor:pointer; align-items:flex-start}
+.check input{width:20px; height:20px; margin-top:4px; accent-color:var(--rust); flex:none}
+.check input:checked+span{color:var(--soft); text-decoration:line-through; text-decoration-color:var(--line)}
+.tag{display:inline-block; font-size:12px; font-weight:700; padding:1px 8px; border-radius:99px; border:1px solid currentColor; margin-right:6px; vertical-align:2px}
+.must{color:var(--rust)} .opt{color:var(--teal)}
+
+/* three keys */
+.keys{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+.key{border-top:5px solid var(--c); background:var(--card); border-radius:0 0 14px 14px; padding:16px 20px 18px; border-left:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+.key b{font-family:var(--serif); font-size:24px; color:var(--c)}
+.key .when{font-size:13px; color:var(--soft)}
+.p1{--c:var(--rust)} .p2{--c:var(--ochre)} .p3{--c:var(--teal)}
+
+/* works */
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px}
+.filters button,.btn{font:inherit; font-size:14.5px; padding:7px 14px; border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.part-h{display:flex; align-items:baseline; flex-wrap:wrap; gap:12px; margin:34px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--c)}
+.part-h h3{font-size:23px; color:var(--c)}
+.part-h span{color:var(--soft); font-size:15px}
+.work{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--c); border-radius:12px; margin-bottom:12px}
+.work summary{list-style:none; cursor:pointer; padding:15px 18px; display:grid; grid-template-columns:auto 1fr auto; gap:4px 14px; align-items:center}
+.work summary::-webkit-details-marker{display:none}
+.work .no{font-family:var(--serif); font-size:26px; font-weight:800; color:var(--c); font-variant-numeric:tabular-nums; grid-row:span 2}
+.work .q{font-family:var(--serif); font-weight:700; font-size:18.5px; line-height:1.4}
+.work .by{grid-column:2; font-size:14.5px; color:var(--soft)}
+.work .star{grid-row:1 / span 2; grid-column:3; font-size:22px; background:none; border:0; cursor:pointer; color:var(--line); padding:6px; line-height:1}
+.work .star[aria-pressed=true]{color:var(--ochre)}
+.work .body{padding:2px 18px 18px 18px; border-top:1px dashed var(--line)}
+.work .body h4{font-size:13px; letter-spacing:.08em; color:var(--c); margin:16px 0 4px}
+.work .body p{margin:0}
+.work .body ul{margin:0; padding-left:1.15em}
+.chip{display:inline-block; font-size:12px; padding:1px 8px; border-radius:99px; background:color-mix(in srgb,var(--c) 14%,transparent); color:var(--c); font-weight:700; margin-left:6px; vertical-align:2px; white-space:nowrap}
+
+/* podcast */
+.player{position:sticky; top:50px; z-index:10; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.player audio{width:100%; display:block}
+.player .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; font-size:14px; color:var(--soft)}
+.player select{font:inherit; font-size:14px; padding:3px 6px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink)}
+.chapters{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px}
+.chapters button{font:inherit; font-size:14px; text-align:left; padding:7px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer}
+.chapters button small{color:var(--soft); font-variant-numeric:tabular-nums; margin-left:6px}
+.ts h3{font-size:22px; margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--ink)}
+.ts h3 small{font-family:var(--sans); font-size:13px; color:var(--soft); font-weight:500; margin-left:8px}
+.turn{display:grid; grid-template-columns:34px 1fr; gap:10px; padding:7px 8px; border-radius:10px; margin:0 -8px}
+.turn .who{width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:800; margin-top:3px; cursor:pointer; border:0; font-family:inherit}
+.turn.A .who{background:var(--ink); color:var(--paper)}
+.turn.B .who{background:transparent; color:var(--ink); box-shadow:inset 0 0 0 2px var(--ink)}
+.turn p{margin:0; font-family:var(--serif); font-size:17.5px; line-height:1.85}
+.turn.now{background:color-mix(in srgb,var(--mark) 55%,transparent)}
+.ts blockquote{margin:18px 0 18px 44px; padding:14px 18px; border-left:4px solid var(--rust); background:var(--card); font-family:var(--serif); font-size:19px; border-radius:0 10px 10px 0}
+.ts blockquote cite{display:block; font-family:var(--sans); font-style:normal; font-size:13.5px; color:var(--soft); margin-top:6px}
+
+/* versus */
+.vs{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card)}
+.vs>div{padding:18px 20px}
+.vs>div+div{border-left:1px solid var(--line)}
+.vs b{font-family:var(--serif); font-size:20px; display:block; margin-bottom:4px}
+@media (max-width:560px){.vs{grid-template-columns:1fr}.vs>div+div{border-left:0; border-top:1px solid var(--line)}}
+.quote{font-family:var(--serif); font-size:clamp(20px,3.2vw,26px); line-height:1.6; border-left:5px solid var(--rust); padding:6px 0 6px 20px; margin:26px 0 6px}
+
+/* questions */
+.qgroup{margin-top:28px}
+.qgroup h3{font-size:20px; margin-bottom:6px}
+.qlist{list-style:none; margin:0; padding:0}
+.qlist li{border-top:1px solid var(--line)}
+.qlist label{display:flex; gap:12px; padding:12px 0; cursor:pointer; align-items:flex-start}
+.qlist input{width:20px; height:20px; margin-top:5px; accent-color:var(--teal); flex:none}
+.qlist small{display:block; color:var(--soft); font-size:14px}
+.qlist input:checked+span{font-weight:600}
+textarea{width:100%; min-height:130px; font:inherit; font-size:16px; line-height:1.7; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); resize:vertical}
+label.fl{display:block; font-weight:700; margin:18px 0 6px}
+.files{list-style:none; padding:0; margin:0}
+.files li{padding:12px 0; border-top:1px solid var(--line)}
+.files li:first-child{border-top:0}
+footer{padding:36px 0 80px; color:var(--soft); font-size:14px}
+:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  nav,.player,.filters,.chapters,.btn,#podcast{display:none!important}
+  body{background:#fff; color:#000; font-size:12pt}
+  section{padding:18pt 0; break-inside:auto}
+  details.work>.body{display:block}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="바로가기"><div class="wrap">
+  <a href="#overview">개요</a><a href="#prep">준비</a><a href="#book">책과 저자</a><a href="#works">목차 18편</a><a href="#podcast">팟캐스트 함께 읽기</a><a href="#ideas">핵심 생각</a><a href="#ask">작가와 나눌 이야기</a><a href="#notes">내 메모</a><a href="#files">자료</a>
+</div></nav>
+
+<header class="hero" id="overview"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">고양 독서동아리 축제 · 독서토론 길잡이</div>
+      <h1><span class="broken">망가진</span> 세계에서<br>우리는</h1>
+      <p class="sub">파국의 시대를 건너는 필사적 SF 읽기<br>강양구 지음 · 북트리거 · 2025</p>
+      <span id="dday"></span>
+    </div>
+    <figure class="hero-art"><img class="art" src="images/hero.jpg" width="1458" height="725" alt="금이 간 지구를 사람들이 사다리를 놓고 고치고 있고, 양옆에 펼쳐진 책에서 새싹과 별이 뜬 도시가 솟아나는 그림"></figure>
+  </div>
+  <dl class="facts">
+    <div><dt>일시</dt><dd>2026. 12. 19. (토)<small>14:30 ~ 16:30 · 2시간</small></dd></div>
+    <div><dt>장소</dt><dd>화정도서관<small>지하 1층 꽃뜰</small></dd></div>
+    <div><dt>진행</dt><dd>강양구 과학기자<small>이 책의 저자가 직접 진행합니다</small></dd></div>
+    <div><dt>주최</dt><dd>고양시도서관센터<small>독서진흥팀 031-8075-9019</small></dd></div>
+  </dl>
+  <p class="lede" style="margin-top:26px">이 페이지는 안내 문자, 준비하신 팟캐스트(음성과 정리본), 교보문고의 책 정보를 한데 엮은 토론 준비 자료입니다. 위에서부터 차례로 읽어도 되고, 팟캐스트를 틀어 놓고 원고를 따라 읽은 뒤 「작가와 나눌 이야기」에서 질문을 고르셔도 됩니다.</p>
+</div></header>
+
+<section id="prep"><div class="wrap">
+  <div class="eyebrow">01 · 준비</div>
+  <h2>토론 전에 챙길 것</h2>
+  <p class="lede">안내 문자에 적힌 준비사항입니다. 체크한 내용은 이 기기에 저장됩니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>읽기</h3>
+      <ul class="check" data-store="prep">
+        <li><label><input type="checkbox" data-k="in"><span><span class="tag must">필수</span>〈들어가며〉 망가진 세계에서 상상한다는 것</span></label></li>
+        <li><label><input type="checkbox" data-k="out"><span><span class="tag must">필수</span>〈나가며〉 이 세계가 망가지기 전에 무엇이라도</span></label></li>
+        <li><label><input type="checkbox" data-k="pick"><span><span class="tag must">필수</span>SF 18편 가운데 관심 가는 장을 골라 읽기</span></label></li>
+        <li><label><input type="checkbox" data-k="talk"><span><span class="tag must">필수</span>고른 주제와 도서에 대해 할 이야기 준비하기</span></label></li>
+        <li><label><input type="checkbox" data-k="pod"><span><span class="tag opt">도움</span>팟캐스트 듣고 정리본 읽기 (약 22분)</span></label></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>당일</h3>
+      <ul class="check" data-store="day">
+        <li><label><input type="checkbox" data-k="book"><span>책 『망가진 세계에서 우리는』과 메모</span></label></li>
+        <li><label><input type="checkbox" data-k="tumbler"><span>개인 텀블러 (토론 중 따뜻한 음료 제공)</span></label></li>
+        <li><label><input type="checkbox" data-k="walk"><span>도보·대중교통 이용 (주차 공간 협소)</span></label></li>
+        <li><label><input type="checkbox" data-k="life"><span><span class="tag opt">선택</span>인생책 1권과 추천 사유 — 책 교환 행사용</span></label></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>참여자 책 교환 행사 「인생책 마니또 — 다음 독자에게」 <span class="tag opt">선택 참여</span></h3>
+    <p>토론이 끝난 뒤 <b>16:40 ~ 16:50</b>, 같은 장소에서 열립니다. 다른 독자에게 추천하고 싶은 인생책 1권을 가져가 현장 안내부스에 책과 추천 사유를 내면, 경매 형식이나 자유 교환으로 다음 독자에게 전달됩니다.</p>
+    <p class="src">참석이 어렵거나 신청을 취소하려면 독서진흥팀(031-8075-9019)에 미리 연락해 달라는 안내가 있습니다.</p>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="eyebrow">02 · 책과 저자</div>
+  <h2>어떤 책인가</h2>
+  <div class="bookintro">
+    <a class="cover" href="https://product.kyobobook.co.kr/detail/S000216986550" target="_blank" rel="noopener"><img src="images/cover.jpg" width="400" height="594" alt="『망가진 세계에서 우리는』 책표지. 붉은 바탕 위에 흑백 만화풍의 눈물 맺힌 큰 눈이 그려진 책이 서 있고, '무너진 세상을 상상으로 구할 수 있을까'라는 문구가 세로로 적혀 있다."></a>
+    <div>
+      <p class="tagline">무너진 세상을<br>상상으로 구할 수 있을까</p>
+      <p>불평등, 혐오, 기후 위기, 팬데믹, 소셜미디어가 부추기는 극단주의. 무너지는 세계에서 미래를 어떻게 그릴지를 SF 열여덟 편에 물어보는 책입니다.</p>
+      <p class="src">『망가진 세계에서 우리는』 — 파국의 시대를 건너는 필사적 SF 읽기<br>강양구 지음 · 북트리거 · 2025년 7월 10일 · 292쪽 · <a href="https://product.kyobobook.co.kr/detail/S000216986550" target="_blank" rel="noopener">교보문고에서 보기</a></p>
+    </div>
+  </div>
+  <figure class="onepage">
+    <a href="images/infographic.jpg" target="_blank" rel="noopener"><img src="images/infographic.jpg" width="2000" height="1125" loading="lazy" alt="한 장 요약 인포그래픽 '망가진 세계를 건너는 필사적 독서: 왜 지금 SF인가?'. SF를 읽어야 하는 세 가지 이유(정교한 사고실험, 쾌락 통제에 맞서 감각을 깨우는 도구, 파괴가 아닌 망가짐의 희망), 리셋·폭로·실험 3단계, 세대별 생존 테마 표가 담겨 있다."></a>
+    <figcaption><b>한 장으로 보기</b> — 준비하신 요약 그림입니다. 누르면 크게 열립니다. 오른쪽 아래 '세대별 생존 테마' 표는 팟캐스트 02에서 다루는 교육청 추천 도서 목록 이야기와 이어집니다.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card">
+      <h3>한눈에</h3>
+      <ul>
+        <li>강양구 지음 · 북트리거 · 2025년 7월 10일 · 292쪽</li>
+        <li>『프랑켄슈타인』 『멋진 신세계』 『1984』의 계보를 잇는 SF 18편을 골라 읽습니다.</li>
+        <li>각 작품은 기술 문명의 쟁점(AI와 노동, 초연결, 인공 자궁, 외계 지성)을 보는 <b>렌즈</b>이자, 우리 사회의 무의식(서양 중심주의, 인종주의, 노인 문제, 감시, 불평등, 전쟁)을 비추는 <b>거울</b>로 쓰입니다.</li>
+        <li>장마다 작가의 작품 세계와 함께 읽을 책을 소개합니다.</li>
+        <li>2025 하반기 올해의 청소년도서, 2026 문학나눔 선정, 2026 아침독서 중고등 추천도서.</li>
+      </ul>
+      <p class="src">출처: 교보문고 책 소개·출판사 리뷰를 요약</p>
+    </div>
+    <div class="card">
+      <h3>저자 강양구</h3>
+      <ul>
+        <li>과학 전문 기자이자 지식 큐레이터. 연세대학교 생물학과 졸업.</li>
+        <li>10대에 SF를 읽으며 과학자를 꿈꿨고, 과학기술이 사회에 미치는 영향을 파고들다 기자가 되었습니다.</li>
+        <li>22년 넘게 과학기술·보건의료·환경을 취재. 황우석 사태, 대한적십자사 혈액 비리 특종.</li>
+        <li>이 책은 아홉 번째 단독 저서. 『과학의 품격』 『세 바퀴로 가는 과학자전거』 『수상한 질문, 위험한 생각들』 『강양구의 강한 과학』 『아톰의 시대에서 코난의 시대로』 등.</li>
+        <li>2017년부터 팟캐스트 〈YG와 JYP의 책걸상〉 진행.</li>
+      </ul>
+      <p class="src">출처: 교보문고 작가정보를 요약</p>
+    </div>
+  </div>
+
+  <h3 style="margin:36px 0 6px; font-size:23px">두 가지 열쇠말: STS와 사고실험</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>STS (과학기술과 사회)</h3>
+      <p>기술의 성능보다 그 기술이 사회와 인간관계에 무엇을 일으키는지를 묻는 관점입니다. 팟캐스트의 예로는 자율주행차를 두고 공학자가 센서의 정확도를 물을 때, STS 연구자는 사고가 불가피한 순간 차가 무엇을 선택해야 하고 그 책임이 누구에게 있는지를 묻습니다.</p>
+      <p>혜택은 누가 누리고 비용은 누구에게 떠넘겨지는가. 이 책이 18편 모두에 던지는 질문입니다.</p>
+    </div>
+    <div class="card">
+      <div class="withico"><div><h3>사고실험</h3>
+      <p>저자는 SF 미학의 핵심이 '경이감'보다 정교한 '사고실험'에 있어야 한다고 말합니다. 지금의 욕망과 기술이 데려갈 세계를 그려 보고, 그것이 최선인지 다른 가능성은 없는지 상상하게 하는 일입니다.</p></div>
+      <img class="art" src="images/ico-thought.jpg" width="241" height="208" loading="lazy" alt=""></div>
+      <p class="src">〈들어가며〉 본문 7~8쪽 — 필수로 읽어 올 대목입니다.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:36px 0 12px; font-size:23px">책의 세 갈래</h3>
+  <div class="keys">
+    <div class="key p1"><img class="art" src="images/st-reset.jpg" loading="lazy" alt=""><b>리셋</b> <span class="when">1부 · 01~06장</span><p>익숙한 규범과 가치를 초기화합니다. 서양 중심주의, 노년, 생존과 예술, 인종주의, 수명, 집단 학살.</p></div>
+    <div class="key p2"><img class="art" src="images/st-expose.jpg" loading="lazy" alt=""><b>폭로</b> <span class="when">2부 · 07~12장</span><p>믿어 온 시스템의 균열을 드러냅니다. 감시, 역사 왜곡, 불평등, 전쟁, 대정전, 물 부족.</p></div>
+    <div class="key p3"><img class="art" src="images/st-experiment.jpg" loading="lazy" alt=""><b>실험</b> <span class="when">3부 · 13~18장</span><p>지금의 기술을 극한까지 밀어 봅니다. AI, 뇌과학, 외계 생명, 우주 이주, 시간 여행, 생명공학.</p></div>
+  </div>
+  <p class="src" style="margin-top:12px">한 독자는 1부는 현재를 다시 보게 하고, 2부는 과거를 돌아보게 하고, 3부는 미래를 생각하게 한다고 정리했습니다(교보문고 구매 리뷰).</p>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <div class="eyebrow">03 · 목차 18편</div>
+  <h2>무엇을 읽고, 무슨 이야기를 할까</h2>
+  <p class="lede">장을 누르면 작품 설명과 토론에서 꺼내기 좋은 이야깃거리가 열립니다. 별표를 누르면 「내 메모」에 내가 고른 장으로 모입니다. 작품 설명은 줄거리의 뼈대만 적었고, 결말은 피했습니다.</p>
+  <div class="filters" role="group" aria-label="목차 거르기">
+    <button data-f="all" aria-pressed="true">전체</button>
+    <button data-f="1">1부 리셋</button>
+    <button data-f="2">2부 폭로</button>
+    <button data-f="3">3부 실험</button>
+    <button data-f="pod">팟캐스트에 나온 작품</button>
+    <button data-f="star">★ 내가 고른 장</button>
+    <button id="openall" class="btn" style="margin-left:auto">모두 펼치기</button>
+  </div>
+  <div class="card" style="border-left:5px solid var(--ink)">
+    <h3>들어가며 — 망가진 세계에서 상상한다는 것 <span class="tag must">필수</span></h3>
+    <p>왜 하필 SF인가에 대한 저자의 답입니다. 과학기술이 삶의 변수가 아닌 상수가 된 시대에는 과학기술에 기댄 상상이 곧 지금 여기의 이야기가 된다는 것, 그리고 좋은 SF는 현실의 틀을 벗어나는 상상을 극한까지 밀어붙여 다른 삶을 떠올리게 한다는 것이 뼈대입니다.</p>
+    <p><b>이야깃거리</b> · 나는 SF를 어떤 장르로 여겨 왔나(오락, 예언, 현실 도피)? 읽고 나서 그 생각이 달라졌나? · '경이감'과 '사고실험' 가운데 내가 SF에서 기대하는 것은?</p>
+  </div>
+  <div id="worklist"></div>
+  <div class="card" style="border-left:5px solid var(--ink); margin-top:34px">
+    <h3>함께 읽기</h3>
+    <p>본문 뒤에 붙은 읽을거리 안내입니다. 관심 가는 장에서 저자가 권한 책을 한 권 골라 두면, 토론 자리에서 "이 장 다음에 무엇을 읽으면 좋을지" 묻기 좋습니다.</p>
+  </div>
+  <div class="card" style="border-left:5px solid var(--ink); margin-top:12px">
+    <h3>나가며 — 이 세계가 망가지기 전에 무엇이라도 <span class="tag must">필수</span></h3>
+    <p>망가진 세계를 상상하는 일의 가치를 정리하는 글입니다. 헉슬리, 오웰, 애트우드, 스티븐 킹 같은 작가들은 세계가 정말 망가지기를 바라지 않으며, 그들의 상상은 그런 세계를 미리 막아 보려는 안간힘이라고 저자는 말합니다. 독자 한 사람이라도 고민하고 선택하고 실천하게 만든다고 믿는다는 점에서 그들을 '따뜻한 낙관주의자'라 부릅니다(본문 283~284쪽).</p>
+    <p><b>이야깃거리</b> · 어두운 이야기를 읽고 실제로 생각이나 행동이 바뀐 경험이 있나? · 제목의 "무엇이라도"에 나는 무엇을 넣겠나?</p>
+  </div>
+  <div class="card" style="border-left:5px solid var(--ink); margin-top:12px">
+    <h3>감사의 말 — 망가진 세계에서 함께하는 벗들에게</h3>
+    <p>제목이 책의 태도를 한 번 더 보여 줍니다. 망가진 세계를 혼자 건너지 않는다는 것. 독서동아리 축제라는 자리와도 맞닿는 대목입니다.</p>
+  </div>
+</div></section>
+
+<section id="podcast"><div class="wrap">
+  <div class="eyebrow">04 · 팟캐스트 함께 읽기</div>
+  <h2>망가진 세계에서 SF를 읽는 이유</h2>
+  <p class="lede">준비하신 음성(약 22분)과 정리본 전문입니다. 재생하면 지금 나오는 대목 근처가 옅게 표시되고, 화자 동그라미(A·B)를 누르면 그 대목으로 이동합니다.</p>
+  <div class="player">
+    <audio id="audio" controls preload="metadata" src="podcast.m4a"></audio>
+    <div class="row">
+      <label>속도 <select id="rate"><option>0.8</option><option selected>1</option><option>1.2</option><option>1.5</option><option>1.75</option></select></label>
+      <button class="btn" id="back15">← 15초</button><button class="btn" id="fwd15">15초 →</button>
+      <label><input type="checkbox" id="follow"> 원고 자동으로 따라가기</label>
+    </div>
+  </div>
+  <p class="src" style="margin-top:10px">시각 표시는 원고 분량으로 계산한 <b>추정치</b>라서 실제 음성과 몇 초에서 수십 초 어긋날 수 있습니다. A는 책 내용을 풀어 설명하는 진행자, B는 질문과 반론을 던지는 진행자입니다(정리본의 화자 구분도 대화 흐름에 따른 추정).</p>
+  <div class="chapters" id="chapters"></div>
+  <div class="ts" id="ts">
+<h3 data-t="0.0" data-title="01 고장 난 세계, 매뉴얼이 없다">고장 난 세계, 매뉴얼이 없다<small>01</small></h3>
+<div class="turn A" data-t="0.0"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>청취자 여러분, 우리가 흔히 무언가 고장 났다고 할 때는요, 꽤 명확한 전제가 하나 깔려 있거든요.</p></div>
+<div class="turn B" data-t="7.1"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 원래의 정상적인 상태가 뭔지 알고 있다는 거창한 믿음 같은 거 말이죠.</p></div>
+<div class="turn A" data-t="12.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞아요. 딱 그거예요. 고칠 매뉴얼이 우리한테 존재한다는 믿음이죠. 자동차 엔진이 멈추면 정비소에 가면 되고, 뼈가 부러지면 엑스레이를 딱 찍어서 하얗게 금이 간 선을 찾아내면 되잖아요.</p></div>
+<div class="turn B" data-t="25.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그렇죠. 어디가 아픈지, 또 무엇이 문제인지 들여다볼 수 있는 도구가 이미 우리 손에 쥐어져 있으니까요. 일상적인 차원에서는 이 이분법이 아주 기가 막히게 잘 작동하죠.</p></div>
+<div class="turn A" data-t="38.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>고장이 났으니 고친다. 굉장히 직관적이고 또 마음이 편안해지는 접근이거든요.</p></div>
+<div class="turn B" data-t="43.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네, 맞습니다.</p></div>
+<div class="turn A" data-t="44.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>근데 그 고장 난 대상이 세상 그 자체라면 이야기가 완전히 달라지더라고요. 아침에 눈을 뜨자마자 스마트폰으로 쏟아지는 정보의 홍수, 그리고 해마다 기록을 갱신하는 끔찍한 기후 위기.</p></div>
+<div class="turn B" data-t="57.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>당장 내 일자리를 대체할지도 모른다는 AI의 위협도 빼놓을 수 없죠.</p></div>
+<div class="turn A" data-t="62.4"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그러니까요. 거기다 바다 건너에서 끊임없이 들려오는 전쟁 소식들까지요. 이건 뭐랄까, 어디가 부러졌는지 보려고 엑스레이 기계에 누웠는데 그 엑스레이 기계마저 산산조각이 나 버린 것 같은 상황이거든요.</p></div>
+<div class="turn B" data-t="76.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 엑스레이가 산산조각 났다. 비유가 확 와닿네요. 정상적인 상태가 무엇인지조차 가늠하기 어려운, 그야말로 진단 불가의 거대한 흙탕물 속에 우리가 서 있는 겁니다.</p></div>
+<div class="turn A" data-t="88.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네. 매뉴얼도 없고, 당장 내일 어떤 위기가 닥칠지 예측하기도 힘든 파국적인 현실인 거죠. 바로 이 지점에서 오늘 심층 탐구해 볼 아주 흥미로운 미션이 하나 떠오릅니다. 이렇게 망가진 세계에서 우리는 대체 어디서 생존의 힌트를 얻어야 할까요?</p></div>
+<div class="turn B" data-t="106.0"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>음, 그 힌트를 오늘 우리가 살펴볼 자료들에서 찾을 수 있다는 거죠?</p></div>
+<h3 data-t="110.9" data-title="02 교육청 추천 도서, 그리고 오늘의 책">교육청 추천 도서, 그리고 오늘의 책<small>02</small></h3>
+<div class="turn A" data-t="110.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 맞습니다. 최근 경상남도교육청이 발표한 9월 추천 신간 도서 목록을 들여다보다가 굉장히 의외의 통찰을 발견했거든요.</p></div>
+<div class="turn B" data-t="119.6"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>교육청 추천 도서 목록이요?</p></div>
+<div class="turn A" data-t="121.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네. 이 목록을 보면 유아나 초등학생을 위한 그림책에서는 환경 보호를 이야기하고요, 청소년을 위한 책에서는 동물권과 다른 생명체와의 공존을 다루더라고요.</p></div>
+<div class="turn B" data-t="132.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>일반인 목록에도 흥미로운 책들이 많았죠.</p></div>
+<div class="turn A" data-t="135.3"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞아요. AI 시대의 새로운 질서와 생존법을 묻는 책들이 쫙 포진해 있거든요. 이 전체 목록이 마치 우리가 직면한 현실의 재난을 헤쳐 나가기 위한 연령대별 생존 매뉴얼처럼 짜여 있다는 인상을 받았습니다.</p></div>
+<div class="turn B" data-t="149.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그 목록을 하나하나 뜯어보면, 결국 각 세대가 현실의 붕괴를 어떻게 감각하고 또 어떻게 대응해야 하는지에 대한 절박한 고민이 빼곡하게 담겨 있는 셈이네요. 단순히 교양을 쌓는 차원을 넘어선 겁니다.</p></div>
+<div class="turn A" data-t="164.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>흥미로운 건, 이 수많은 생존 매뉴얼 중에서도 유독 현실을 가장 날카롭게 해부하는 렌즈로 SF, 즉 과학소설을 지목하고 있다는 점입니다.</p></div>
+<div class="turn B" data-t="173.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 그래서 오늘 메인 도서가 등장하는 거군요.</p></div>
+<div class="turn A" data-t="177.2"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네. 오늘 이 추천 목록들과 겹쳐서 집중적으로 파헤쳐 볼 것이 바로 과학 전문 기자 강양구 저자의 신간 『망가진 세계에서 우리는』, 그리고 이 책의 핵심을 날카롭게 짚어 낸 블로그 &#x27;가난한 선비 혹은 과학자&#x27;님의 리뷰입니다.</p></div>
+<div class="turn B" data-t="193.4"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그 책, 부제부터가 아주 도발적이더라고요.</p></div>
+<div class="turn A" data-t="196.3"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞아요.</p></div>
+<div class="turn B" data-t="196.8"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>&#x27;파국의 시대를 건너는 필사적 SF 일기&#x27;.</p></div>
+<div class="turn A" data-t="199.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞아요.</p></div>
+<h3 data-t="200.4" data-title="03 왜 하필 SF인가: 사고실험과 STS">왜 하필 SF인가: 사고실험과 STS<small>03</small></h3>
+<div class="turn B" data-t="200.4"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>근데 저는 여기서 묘한 모순을 좀 느끼거든요. 청취자 여러분도 아마 비슷하게 느끼실 텐데, 지금 우리가 살아가는 현실은 뉴스만 틀어도 이미 충분히 우울한 SF 디스토피아 영화 그 자체잖아요.</p></div>
+<div class="turn A" data-t="214.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>현실이 이미 지옥인데 왜 활자로 된 지옥을 굳이 돈과 시간을 들여서 또 경험해야 하느냐, 이런 근본적인 의문이 드는 거죠.</p></div>
+<div class="turn B" data-t="222.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네. 굳이 현실 도피성 짙은 허구의 이야기, 그것도 우주선이 날아다니고 외계인이 등장하는 소설을 필사적으로 읽어야 할 이유가 대체 뭔가요?</p></div>
+<div class="turn A" data-t="232.8"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>사실 저자가 분석하는 SF는 우리가 흔히 생각하는 오락용 현실 도피와는 완전히 반대편에 서 있습니다.</p></div>
+<div class="turn B" data-t="240.0"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>현실 도피가 아니라고요?</p></div>
+<div class="turn A" data-t="241.7"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네. 이 책은 SF를 현실에서 도망치는 비상구가 아니라, 현실의 문제를 극한까지 밀어붙여서 실험해 보는 가장 정교한 사고실험의 장으로 정의합니다. 영어로는 &#x27;소트 익스페리먼트(thought experiment)&#x27;라고 하죠.</p></div>
+<div class="turn B" data-t="257.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 머릿속으로 돌려 보는 시뮬레이션 같은 거군요.</p></div>
+<div class="turn A" data-t="261.3"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>정확합니다. 특히 저자가 오랫동안 천착해 온 STS, 즉 과학기술학의 관점에서 SF를 들여다보는 것이 핵심인데요.</p></div>
+<div class="turn B" data-t="269.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>잠시만요. STS 관점이라는 건, 어떤 새로운 기술이 등장했을 때 그 기술을 구동하는 공학적 성취 자체보다는 그것이 우리 사회와 인간관계에 어떤 나비 효과를 일으키는지에 집중하는 학문 아닙니까?</p></div>
+<div class="turn A" data-t="283.4"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞습니다. 그 차이를 극명하게 보여 주는 좋은 예시가 하나 있는데요. 전통적인 공학자는 자율주행 자동차를 만들 때 &#x27;어떻게 하면 라이다 센서가 보행자를 더 빠르고 정확하게 인식하게 할 것인가&#x27;를 묻습니다.</p></div>
+<div class="turn B" data-t="298.1"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>기술의 완성을 향해 달려가는 질문이네요.</p></div>
+<div class="turn A" data-t="300.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그렇죠. 반면에 STS 연구자는 똑같은 자율주행 자동차를 보면서 전혀 다른 질문을 던집니다.</p></div>
+<div class="turn B" data-t="307.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>어떤 질문이죠?</p></div>
+<div class="turn A" data-t="308.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>만약 이 차가 브레이크가 고장 난 상황에서 직진하면 보행자 다섯 명을 치게 되고, 방향을 틀면 벽에 부딪혀 탑승자인 내가 죽게 된다면, 이 차는 대체 어떤 선택을 하도록 프로그래밍되어야 하는가?</p></div>
+<div class="turn B" data-t="322.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 유명한 트롤리 딜레마네요.</p></div>
+<div class="turn A" data-t="324.7"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네. 그리고 거기서 끝이 아닙니다. 그 윤리적 결정의 책임은 개발자, 제조사, 혹은 탑승자 중 누구에게 있는가를 묻는 겁니다.</p></div>
+<div class="turn B" data-t="333.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 그러니까 기술의 혜택을 누가 누리고, 그 이면의 그림자와 비용은 대체 누구에게 전가되는가를 집요하게 따져 묻는 거군요.</p></div>
+<div class="turn A" data-t="342.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>바로 그겁니다. 그렇다면 SF 소설이라는 건 그 복잡한 윤리적·사회적 질문들을 던져 놓고 어떻게 굴러가는지 지켜보는 거대한 시뮬레이터 역할을 하는 셈이죠.</p></div>
+<div class="turn B" data-t="353.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 그렇게 들으니까 SF의 진짜 주인공은 번쩍이는 첨단 기술이 아니네요.</p></div>
+<div class="turn A" data-t="359.0"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 절대 아닙니다. 그 기술이 사회에 툭 떨어졌을 때 이리저리 부딪히고 갈등하며 변화하는 인간이 중심에 있죠.</p></div>
+<div class="turn B" data-t="367.0"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>결국 과학의 무게에 짓눌리는 게 아니라, 우리가 무심코 당연하다고 믿어 왔던 시스템의 그늘을 탐색하는 행위라는 거군요.</p></div>
+<div class="turn A" data-t="375.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞습니다. 그래서 SF 읽기가 중요한 거죠.</p></div>
+<div class="turn B" data-t="378.6"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>약간 그런 거네요. 방 안이 너무 환하게 밝을 때는 벽에 붙어 있는 야광 비상구 표시가 전혀 안 보이잖아요.</p></div>
+<div class="turn A" data-t="386.3"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그렇죠. 불을 꺼야 보이죠.</p></div>
+<div class="turn B" data-t="388.3"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네. 우리가 일상이라는 밝은 전등 아래 바쁘게 살아갈 때는 불평등이나 시스템의 취약성이 잘 안 보이는 것 같아요. 그런데 SF라는 극단적인 렌즈를 통해 현실의 전원을 잠시 툭 꺼 버리면, 그제야 숨어 있던 사회의 모순들이 야광처럼 선명하게 시야에 들어오는 거네요.</p></div>
+<h3 data-t="407.2" data-title="04 리셋: 당연한 기본값을 뒤집다">리셋: 당연한 기본값을 뒤집다<small>04</small></h3>
+<div class="turn A" data-t="407.2"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>비유가 정말 훌륭합니다. 우리가 당연하다고 믿어 온 기본값들을 모조리 뒤집어 버리는 그 &#x27;전원 끄기&#x27;의 과정을 책에서는 &#x27;리셋&#x27;, 즉 초기화라는 키워드로 설명합니다.</p></div>
+<div class="turn B" data-t="419.1"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>리셋이요? 역사나 사회 시스템 자체를 허문다는 뜻인가요?</p></div>
+<div class="turn A" data-t="423.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네. 근간을 완전히 허물고 백지상태에서 다시 질문을 시작하는 거죠. 서평에서도 언급되지만, 킴 스탠리 로빈슨의 『쌀과 소금의 시대』라는 작품을 보면 아주 거대한 역사적 가정을 던집니다.</p></div>
+<div class="turn B" data-t="436.4"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>어떤 가정이죠?</p></div>
+<div class="turn A" data-t="437.4"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>14세기에 창궐했던 흑사병으로 유럽 인구의 99%가 사라져 버렸다면 어떻게 되었을까 하는 겁니다.</p></div>
+<div class="turn B" data-t="444.4"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 99%요. 그럼 서구 문명 자체가 사라진 거잖아요.</p></div>
+<div class="turn A" data-t="448.4"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞아요. 서구 문명이 흔적도 없이 사라진 자리를 아시아와 이슬람 문명이 채우며 근대화를 이룬다는 대체 역사를 시뮬레이션하는 거죠.</p></div>
+<div class="turn B" data-t="457.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 지금 우리가 숨 쉬듯 당연하게 받아들이는 서양 중심의 가치관이나 민주주의 같은 흐름이 인류 역사의 필연이 아닐 수 있다는 거네요.</p></div>
+<div class="turn A" data-t="467.3"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 그렇죠. 우연의 산물일 수도 있다는 걸 아주 날카롭게 꼬집는 겁니다.</p></div>
+<div class="turn B" data-t="472.6"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>진짜 신선한 시각이네요.</p></div>
+<div class="turn A" data-t="474.3"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>거기서 한 발 더 나아가서, 아예 인간 존재의 핏줄을 향해 잔인한 리셋을 시도하는 작품도 있습니다. 옥타비아 버틀러의 『킨』이라는 소설인데요. 이 사고실험, 정말 뼈아픕니다.</p></div>
+<div class="turn B" data-t="486.8"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>뼈아프다고요? 무슨 내용이길래요?</p></div>
+<div class="turn A" data-t="489.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>주인공은 1970년대의 평범한 흑인 여성입니다. 그런데 어느 날 갑자기 19세기 미국 남부의 노예제 시대로 타임 슬립을 하게 됩니다.</p></div>
+<div class="turn B" data-t="498.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>맙소사. 흑인 여성이 19세기 노예제 시대로요. 진짜 끔찍한 지옥 한복판이네요.</p></div>
+<div class="turn A" data-t="504.3"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>언제 채찍에 맞고 목숨을 잃을지 모르는 상황이죠. 그런데 여기서 이 주인공이 정말 목숨을 걸고 지켜 내야 하는 대상이 생깁니다. 놀랍게도 그 대상은 백인 농장주의 아들이에요.</p></div>
+<div class="turn B" data-t="516.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네? 잠깐만요. 당장 나를 억압하고 짐승 취급하는 시스템의 정점에 있는, 심지어 가해자인 백인 소년을 흑인 여성이 구한다고요?</p></div>
+<div class="turn A" data-t="525.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 맞습니다.</p></div>
+<div class="turn B" data-t="526.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아니, 상식적으로는 그 소년을 없애 버려야 억압에서 벗어나는 거 아닌가요? 대체 왜 그런 선택을 해야 하죠?</p></div>
+<div class="turn A" data-t="534.7"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>왜냐하면 그 백인 소년이 자라서 흑인 노예 여성을 강간하고 아이를 낳게 되는데, 그 아이가 바로 1970년대에서 온 주인공의 직계 조상이기 때문입니다.</p></div>
+<div class="turn B" data-t="545.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 미쳤네요.</p></div>
+<div class="turn A" data-t="546.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>즉, 그 백인 가해자 소년이 죽어 버리면 미래의 자신 또한 존재 자체가 성립되지 않고 소멸해 버리는 끔찍한 타임 패러독스에 갇혀 버린 겁니다.</p></div>
+<div class="turn B" data-t="556.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 그 딜레마를 상상하는 것만으로도 숨이 막힙니다. 주인공은 자신을 노예로 부리는 가해자가 무사히 어른이 되도록 보호해야만 자기 존재를 증명할 수 있다는 거잖아요.</p></div>
+<div class="turn A" data-t="568.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그렇죠. 흑인과 백인, 가해자와 피해자라는 그 선명하고 도덕적인 경계선이 그야말로 지진이 난 듯 허물어져 버리는 겁니다.</p></div>
+<div class="turn B" data-t="577.2"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>이보다 더 강력하게 인종주의라는 개념의 허상을 폭로할 수 있을까 싶네요. 순수한 핏줄이라거나, 선과 악으로 무 자르듯 나눌 수 있는 역사라는 건 아예 존재하지 않는다는 걸 보여 주는 거네요.</p></div>
+<h3 data-t="590.9" data-title="05 폭로: 시스템의 균열을 드러내다">폭로: 시스템의 균열을 드러내다<small>05</small></h3>
+<div class="turn A" data-t="590.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞습니다. 이렇게 기본값을 뒤집어엎고 나면, 우리 사회가 그동안 애써 감춰 왔던 위태로운 균열들이 피부 위로 선명하게 드러나기 시작합니다. 그 과정을 저자는 &#x27;폭로&#x27;라고 부르죠.</p></div>
+<div class="turn B" data-t="603.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 폭로. 조 홀드먼의 『영원한 전쟁』 같은 작품도 그 연장선상에 있겠군요.</p></div>
+<div class="turn A" data-t="609.2"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 아주 정확히 보셨습니다.</p></div>
+<div class="turn B" data-t="611.3"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>베트남 전쟁의 그 무의미한 참상을 저 멀리 우주 공간의 외계 생명체와의 전쟁으로 치환해 놓았잖아요.</p></div>
+<div class="turn A" data-t="618.4"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네. 우리는 보통 적보다 더 강력한 무기를 개발하고 압도적인 힘을 가지면 평화가 올 거라고 굳게 믿죠.</p></div>
+<div class="turn B" data-t="625.7"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그런데 이 소설에서는 그 무기의 발전이 오히려 전쟁을 끝없이 이어지게 만드는 무한 냉전의 굴레로 작용한다는 모순을 확 찔러 버리거든요. 이거 오늘날 수십 년째 휴전이라는 기형적인 상태를 유지하는 한반도 현실과 겹쳐 보면 결코 남의 이야기가 아니에요.</p></div>
+<div class="turn A" data-t="643.7"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞습니다. 시스템의 허약함을 폭로하는 또 다른 훌륭한 예시로 『블랙아웃』이나 『드라이』 같은 재난 SF들도 있죠.</p></div>
+<div class="turn B" data-t="651.8"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그 작품들은 설정이 어떻게 되나요?</p></div>
+<div class="turn A" data-t="654.2"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>아주 단순합니다. 우리가 매일 숨 쉬듯 누리는 전기, 그리고 수도꼭지를 틀면 나오는 물. 이 두 가지를 세상에서 딱 끊어 버리는 거예요.</p></div>
+<div class="turn B" data-t="664.0"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>생각만 해도 아찔하네요.</p></div>
+<div class="turn A" data-t="665.7"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그 순간 첨단 과학으로 쌓아 올린 이 현대 문명이 얼마나 순식간에 약탈과 살인이 난무하는 원시 상태로 붕괴하는지를 현미경 들여다보듯 보여 주죠.</p></div>
+<div class="turn B" data-t="676.0"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>근데 저는 그 재난 설정들을 들으니까, 에밀리 세인트존 맨델의 『스테이션 일레븐』이라는 작품에는 좀 강한 의문이 들더라고요.</p></div>
+<div class="turn A" data-t="684.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>어떤 부분에서요?</p></div>
+<div class="turn B" data-t="686.1"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아니, 전염병으로 인류 99%가 멸망한 세계잖아요. 전기도 끊기고 정부도 사라지고, 당장 내일 먹을 통조림 하나 구하려고 서로 죽고 죽이는 판국일 텐데, 살아남은 사람들이 유랑 극단을 만들어서 셰익스피어 연극을 한다는 게 솔직히 너무 낭만주의에 취한 억지 아닌가 싶어서요.</p></div>
+<div class="turn A" data-t="705.7"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>생존이 위협받으면 일단 지하 벙커 짓고 식량부터 비축해야 하는 거 아니냐는 말씀이시죠.</p></div>
+<div class="turn B" data-t="711.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>당연하죠. 생존이 우선 아닙니까?</p></div>
+<div class="turn A" data-t="714.2"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>블로그 &#x27;가난한 선비&#x27;님의 리뷰에서도 그 묘한 지점을 정확히 짚어 냅니다. 얼핏 보면 배부른 소리 같잖아요.</p></div>
+<div class="turn B" data-t="722.0"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네, 완전 배부른 소리죠.</p></div>
+<div class="turn A" data-t="723.8"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>하지만 이 설정이야말로 인간과 동물을 구분 짓는 가장 결정적인 철학적 폭로입니다.</p></div>
+<div class="turn B" data-t="729.6"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>철학적 폭로요?</p></div>
+<div class="turn A" data-t="730.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>생존만이 유일한 목적이 된 세계에서 인간은 짐승과 다를 바 없이 전락해 버립니다. 먹고 자고 살아남는 것만이 전부라면, 대체 우리가 왜 살아남아야 하는지에 대한 이유가 완전히 증발해 버리니까요.</p></div>
+<div class="turn B" data-t="744.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 무슨 의미인지 알 것 같아요.</p></div>
+<div class="turn A" data-t="747.0"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>폐허 속에서 악기를 연주하고 연극 대사를 외우는 행위는 사치나 유희가 아닙니다. 그것은 우리가 짐승이 아니라 인간으로서 존재해야 하는 이유를 붙잡으려는 가장 처절하고 절박한 생존 의례인 겁니다.</p></div>
+<div class="turn B" data-t="760.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>단순히 숨을 쉬고 심장이 뛴다고 해서 살아 있다고 말할 수 없다는 거네요. 고난 속에서도 의미를 찾고 아름다움을 나눌 수 있어야 비로소 인간답게 생존하는 것이라는 통찰이군요.</p></div>
+<div class="turn A" data-t="773.4"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>이 통찰을 현재 우리 사회로 딱 가져와 보면 아주 오싹해집니다. 미디어 비평가 닐 포스트먼의 흥미로운 비교가 책에 인용되는데요.</p></div>
+<div class="turn B" data-t="782.6"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>어떤 비교죠?</p></div>
+<div class="turn A" data-t="783.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그는 미래의 디스토피아를 예언한 두 거장, 조지 오웰의 『1984』와 올더스 헉슬리의 『멋진 신세계』를 나란히 올려놓고 비교합니다.</p></div>
+<div class="turn B" data-t="792.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>둘 다 엄청 유명한 디스토피아 고전이잖아요.</p></div>
+<div class="turn A" data-t="796.0"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네. 오웰의 세계는 권력이 정보와 책을 철저히 통제하고 사람들에게 고통을 가해서 억압하는 독재 사회입니다. 반면에 헉슬리의 세계는 조금 다릅니다.</p></div>
+<div class="turn B" data-t="806.4"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>헉슬리의 세계는 어떻게 통제하죠?</p></div>
+<div class="turn A" data-t="808.8"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>사람들을 억압하는 대신에 끊임없이 자극적인 쾌락과 오락거리를 쏟아부어서 통제하죠.</p></div>
+<div class="turn B" data-t="814.6"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 생각해 보니 소름이 확 돋네요.</p></div>
+<div class="turn A" data-t="817.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네.</p></div>
+<div class="turn B" data-t="817.4"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>지금 우리의 현실은 오웰보다는 완벽하게 헉슬리의 세계에 가깝지 않습니까?</p></div>
+<div class="turn A" data-t="822.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그렇죠. 아무도 우리가 책을 못 읽게 막지 않아요.</p></div>
+<div class="turn B" data-t="826.2"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>오히려 정보는 넘쳐나잖아요.</p></div>
+<div class="turn A" data-t="828.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>하지만 우리는 하루에도 몇 시간씩 15초짜리 숏폼 영상과 자극적인 알고리즘에 빠져서 도파민에 중독되어 있거든요.</p></div>
+<div class="turn B" data-t="836.1"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네. 누군가 강제로 억압하지 않아도, 우리 스스로 깊이 생각하는 능력을 포기하고 감각을 마비시키고 있는 셈이죠.</p></div>
+<div class="turn A" data-t="844.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그러니까요.</p></div>
+<div class="turn B" data-t="844.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>지구 반대편의 끔찍한 전쟁 뉴스나 기후 재난 소식조차 팝콘을 먹으며 소비하는 스펙터클한 오락거리로 전락해 버린 느낌마저 듭니다.</p></div>
+<div class="turn A" data-t="854.0"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>닐 포스트먼이 경고한 것이 바로 그 지점입니다. 우리가 쾌락과 오락에 너무 쉽게 길들여져서, 무엇이 우리를 망가뜨리고 있는지도 모른 채 서서히 민주주의와 인간성을 잃어 가고 있다는 거죠.</p></div>
+<div class="turn B" data-t="867.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 그래서 『스테이션 일레븐』의 유랑 극단이 필요한 거군요.</p></div>
+<div class="turn A" data-t="871.8"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>맞습니다. SF가 치명적인 바이러스가 창궐한 극단적인 사고실험을 통해서 굳이 셰익스피어 연극을 보여 주는 이유는 단 하나입니다. 쾌락에 푹 절여져서 둔감해진 우리의 뒤통수를 강하게 후려쳐서 감각을 깨우기 위함이죠.</p></div>
+<div class="turn B" data-t="887.2"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>당연함에 균열을 내고 우리가 무엇을 잃어버리고 있는지 직면하게 만드는 것. 와, 이것이 SF가 세상을 폭로하는 방식이네요.</p></div>
+<div class="turn A" data-t="896.0"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 폭로의 진정한 힘이죠.</p></div>
+<h3 data-t="897.9" data-title="06 실험: 아직 오지 않은 미래를 시뮬레이션하다">실험: 아직 오지 않은 미래를 시뮬레이션하다<small>06</small></h3>
+<div class="turn B" data-t="897.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그렇다면 과거와 현재를 뒤집고 폭로하는 것을 넘어서서, 아직 오지 않은 미래를 향해서는 어떤 사고실험을 던질 수 있을까요? 이 책이 다루는 &#x27;실험&#x27;이라는 키워드로 한번 넘어가 보죠.</p></div>
+<div class="turn A" data-t="910.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>현재 싹트고 있는 과학기술을 극단적인 한계치까지 밀어붙여서 시뮬레이션해 보는 과정인데요. 장강명 작가의 단편 「저희도 운전 잘합니다」를 보면 자율주행이 완벽하게 상용화된 시대를 가정합니다.</p></div>
+<div class="turn B" data-t="924.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>오, 자율주행 좋죠.</p></div>
+<div class="turn A" data-t="925.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>기술적으로는 완벽해 보이지만, 이 시스템이 돌아가기 위해 보이지 않는 곳에서 누군가는 철저히 소외되고 비인간적인 노동의 비용을 떠안아야 하는 씁쓸한 구조를 파헤칩니다.</p></div>
+<div class="turn B" data-t="937.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그 대목에서 제가 청취자 여러분을 대신해서 아주 도발적인 유토피아적 가설을 하나 던져 보겠습니다.</p></div>
+<div class="turn A" data-t="944.8"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 말씀해 보시죠.</p></div>
+<div class="turn B" data-t="946.3"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>기술이 꼭 우울한 결과만 가져오란 법은 없잖아요. 책에 소개된 무라타 사야카의 『소멸세계』라는 작품을 보면 인공 자궁 기술이 등장한다고 하더라고요. 기계가 완벽하게 임신과 출산을 대신해 주는 사회죠.</p></div>
+<div class="turn A" data-t="960.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 아주 파격적인 설정이죠.</p></div>
+<div class="turn B" data-t="962.6"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>이걸 긍정적으로 추론해 보면 엄청난 해방 아닙니까? 여성들이 겪어야 했던 임신과 출산의 거대한 신체적 고통, 그리고 그로 인해 어쩔 수 없이 감내해야 했던 경력 단절 같은 불평등에서 완전히 벗어나는 거잖아요.</p></div>
+<div class="turn A" data-t="977.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>음, 논리적으로는 그렇죠.</p></div>
+<div class="turn B" data-t="979.4"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>육체적 제약이 사라졌으니 젠더 갈등도 사라질 테고, 이건 오히려 기술이 인류의 오랜 문제를 단번에 해결해 준 완벽한 유토피아의 시작 아닌가요?</p></div>
+<div class="turn A" data-t="989.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>방금 말씀하신 그 추론이 완벽하게 들어맞아야 정상이죠. 하지만 저자가 SF를 통해 보여 주는 실험의 결과는 그 순진한 유토피아적 기대를 무참히 박살 내 버립니다.</p></div>
+<div class="turn B" data-t="1001.2"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네? 박살 낸다고요?</p></div>
+<div class="turn A" data-t="1002.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>기술의 발전이 기존의 억압을 마법처럼 딱 지워 버리는 게 아니라, 그 억압의 형태와 명분을 전혀 예상치 못한 기형적인 방식으로 변이시킬 수 있다는 걸 꼬집는 겁니다.</p></div>
+<div class="turn B" data-t="1014.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>형태가 변이된다고요? 아니, 신체적인 짐을 벗었는데 어떻게 억압이 유지될 수 있죠?</p></div>
+<div class="turn A" data-t="1020.4"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>자, 인공 자궁이 대중화된 사회를 구체적으로 시뮬레이션해 봅시다. 과거에는 여성들이 출산을 기피할 때 &#x27;내 몸이 상할까 봐&#x27;, 혹은 &#x27;내 커리어가 망가질까 봐 두렵다&#x27;는 물리적이고 현실적인 방패가 분명히 있었습니다.</p></div>
+<div class="turn B" data-t="1035.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그렇죠. 정당한 이유죠.</p></div>
+<div class="turn A" data-t="1037.6"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그런데 기계가 그 과정을 전부 대신해 줍니다. 심지어 국가가 그 비용을 전부 지원해 준다고 가정해 보죠. 그러면 사회가 아이를 낳지 않으려는 사람들을 향해 대체 어떤 폭력을 행사할까요?</p></div>
+<div class="turn B" data-t="1050.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 글쎄요. 뭐라고 할까요?</p></div>
+<div class="turn A" data-t="1052.9"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>&quot;예전에는 배 아프고 힘들어서 안 낳았다고 치자. 그런데 이제는 네 몸이 망가질 일도 없고 기계가 다 알아서 낳아 주는데, 너는 왜 그 알량한 유전자 하나 제공하는 것조차 거부하느냐?&quot;</p></div>
+<div class="turn B" data-t="1066.2"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>헉.</p></div>
+<div class="turn A" data-t="1066.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>&quot;국가의 인구 유지라는 시민의 의무를 저버리는 엄청 이기적인 인간 아니냐?&quot; 이런 식의 새롭고 교묘한 모성 강요와 사회적 압박이 등장할 수 있다는 겁니다.</p></div>
+<div class="turn B" data-t="1077.6"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 정말 상상도 못 한 소름 돋는 논리네요. 기술이 문제를 근본적으로 해결해 준 게 아니라, 우리를 통제하고 억압하는 질문의 방식만 더 빠져나갈 수 없게 바꿔 버린 거군요.</p></div>
+<div class="turn A" data-t="1090.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>바로 그겁니다. 기술의 발전 자체는 막을 수 없는 상수이지만, 그 완벽해 보이는 기술을 어떤 가치관과 어떤 사회적 합의로 굴릴 것인가는 결국 불완전한 인간의 몫으로 남는다는 뼈아픈 진실을 보여 주는 거죠.</p></div>
+<h3 data-t="1104.8" data-title="07 &#x27;파괴된&#x27;이 아니라 &#x27;망가진&#x27; 세계">&#x27;파괴된&#x27;이 아니라 &#x27;망가진&#x27; 세계<small>07</small></h3>
+<div class="turn B" data-t="1104.8"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>와, 머리를 진짜 한 대 세게 맞은 기분입니다. 결국 이 모든 이야기들을 종합해 보면, 저자가 세계를 묘사하는 방식에 대해 블로거 &#x27;가난한 선비&#x27;님이 남긴 날카로운 통찰이 아주 묵직하게 다가옵니다.</p></div>
+<div class="turn A" data-t="1119.0"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>온갖 끔찍한 디스토피아를 다루면서도 왜 책 제목이 &#x27;세계가 파괴되었다&#x27;가 아니라 &#x27;망가졌다&#x27;인지 묻는 그 대목 말씀이시죠?</p></div>
+<div class="turn B" data-t="1127.8"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네, 맞아요. 파괴된 세계와 망가진 세계.</p></div>
+<div class="turn A" data-t="1130.7"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>그 단어의 미세한 뉘앙스 차이가 이 책 전체를 관통하는 핵심 철학입니다. 파괴된 세계는 말 그대로 잿더미가 되어서 돌이킬 수 없는 완벽한 절망을 의미하거든요. 더 이상 손쓸 방도가 아예 없죠.</p></div>
+<div class="turn B" data-t="1144.5"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그렇죠. 게임 오버죠.</p></div>
+<div class="turn A" data-t="1146.1"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>반면에 망가진 세계는 다릅니다. 시스템에 심각한 오류가 나고 부품이 몇 개 빠져서 덜컹거리긴 하지만, 아직 형태가 남아 있고 우리가 안간힘을 쓰면 어떻게든 고칠 여지가 있다는 희망을 품고 있는 단어입니다.</p></div>
+<div class="turn B" data-t="1160.8"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>너무나 뭉클한 아이러니네요. 세상이 망해 버렸다고 가장 어둡고 끔찍한 이야기를 쓰는 작가들이, 사실은 이 세상을 누구보다 가장 고치고 싶어 하는 사람들이라니요. 이건 정말 지독한 짝사랑이 따로 없습니다.</p></div>
+<div class="turn A" data-t="1175.3"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 애타는 구조 요청이었던 셈이죠.</p></div>
+<div class="turn B" data-t="1177.9"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>작가들이 그려 내는 절망적인 미래는 포기하라는 선언이 아니라, 제발 이 섬뜩한 시뮬레이션 결과를 보고 우리가 가고 있는 이 파국의 궤도를 좀 수정해 달라는 외침이었던 겁니다.</p></div>
+<div class="turn A" data-t="1190.4"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>우루과이의 호세 무히카 전 대통령이 남긴 말이 이 책의 리뷰와 결론에서 공통으로 인용되는 이유가 바로 거기 있습니다.</p></div>
+<div class="turn B" data-t="1198.8"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>무히카 전 대통령이요? 뭐라고 하셨죠?</p></div>
+<blockquote data-t="1201.5">“젠장, 아무것도 바꾸지 못하더라도 각자가 선 자리에서 재미있게 꿈꾸고 싸우면 좋겠습니다. 확신컨대, 그러다 보면 세상은 조금이라도 나아질 겁니다.”<cite>호세 무히카, 전 우루과이 대통령</cite></blockquote>
+<div class="turn B" data-t="1212.2"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>아, 너무 좋네요.</p></div>
+<div class="turn A" data-t="1213.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>우리는 흔히 세계를 바꾼다는 것을 거창한 혁명으로 생각하지만, 사실은 이렇게 허구의 세계를 읽으며 마비된 감각을 깨우고, 당연한 것에 불편한 질문을 던지며, 다른 내일을 상상하는 행위, 그 자체가 파국을 막아 보려는 가장 단단하고 실천적인 안간힘인 셈입니다.</p></div>
+<div class="turn B" data-t="1232.1"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>오늘 우리는 유아를 위한 그림책부터 거대한 우주를 무대로 한 SF 세계관까지 살펴봤는데요. 결국 활자를 읽고 사고실험을 한다는 것이, 무비판적으로 세상에 순응하는 대신 기꺼이 삐딱한 질문을 던지고 망가진 세계의 그다음을 상상하는 가장 적극적인 생존 훈련이라는 사실을 확인했습니다.</p></div>
+<div class="turn A" data-t="1252.2"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>네, 오늘 정말 깊이 있는 탐구였습니다.</p></div>
+<h3 data-t="1255.1" data-title="08 맺으며: 방정식인가, 상상력인가">맺으며: 방정식인가, 상상력인가<small>08</small></h3>
+<div class="turn B" data-t="1255.1"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>그럼 오늘 논의를 마무리하면서 청취자 여러분의 머릿속을 맴돌게 할 도발적인 질문을 하나 던져 보겠습니다. 서두에 언급했던 교육청 추천 도서 목록을 다시 보면요, 일반 분야에 『세상을 움직이는 열 가지 방정식』이라는 책이 있었습니다.</p></div>
+<div class="turn A" data-t="1271.7"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>수학 관련 책이네요.</p></div>
+<div class="turn B" data-t="1273.1"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>네, 맞아요. 이 책은 세상의 복잡하고 혼란스러운 문제들을 차갑고 명쾌한 수학적 논리와 인과 법칙으로 해석할 수 있다고 말하거든요.</p></div>
+<div class="turn A" data-t="1282.5"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>SF와는 정반대 언어군요.</p></div>
+<div class="turn B" data-t="1284.3"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>자, 여러분은 지금 우리가 직면한 이 망가진 세계의 엑스레이를 다시 제대로 찍어 내기 위해 어떤 렌즈가 더 절실하다고 생각하십니까? 한 치의 오차도 없는 해답을 도출해 내는 수학의 차가운 방정식일까요?</p></div>
+<div class="turn A" data-t="1298.8"><button class="who" aria-label="진행자 A, 이 대목부터 듣기">A</button><p>아니면 결말을 알 수 없고 때로는 비효율적일지라도, 핏줄이 얽히고 고통받는 인간의 감정을 끝까지 시뮬레이션해 보는 SF의 무모한 상상력일까요?</p></div>
+<div class="turn B" data-t="1309.0"><button class="who" aria-label="진행자 B, 이 대목부터 듣기">B</button><p>어쩌면 이 두 개의 전혀 다른 언어가 정면으로 충돌하고 뒤섞이는 그 혼란스러운 교차점에, 우리가 그토록 애타게 찾는 진짜 희망이 숨어 있을지도 모르겠습니다. 여러분의 선택은 어느 쪽입니까? 오늘 심층 탐구는 여기까지입니다. 감사합니다.</p></div>
+  </div>
+  <p class="src" style="margin-top:30px">음성인식으로 받아 적은 원고의 오탈자와 띄어쓰기를 바로잡고, 문맥에 따라 화자를 나누고 소제목을 붙였습니다. 한 줄에 두 사람의 말이 섞여 있던 곳은 나누었으며, 화자 구분은 대화 흐름을 근거로 한 추정입니다. 말의 내용은 바꾸지 않았습니다.</p>
+  <p class="src">알아 둘 점: 정리본에는 부제가 "필사적 SF <b>일기</b>"로 적혀 있지만 책의 실제 부제는 "필사적 SF <b>읽기</b>"입니다. 팟캐스트는 이 책 말고도 블로그 '가난한 선비 혹은 과학자'의 서평과 경상남도교육청 9월 추천 신간 목록을 함께 다룹니다.</p>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+  <div class="eyebrow">05 · 핵심 생각</div>
+  <h2>토론에서 붙잡을 네 가지</h2>
+  <p class="lede">팟캐스트와 책 소개에서 되풀이되는 생각들입니다. 어느 장을 골랐든 이 네 가지 가운데 하나와 이어 말하면 이야기가 책 전체로 넓어집니다.</p>
+
+  <div class="idea-h" style="margin-top:8px"><img class="art" src="images/ico-pot.jpg" width="211" height="208" loading="lazy" alt="금이 가서 이어 붙인 항아리에서 새싹이 돋는 그림"><h3>1. '파괴된'이 아니라 '망가진'</h3></div>
+  <div class="vs">
+    <div><b>파괴된 세계</b>잿더미. 돌이킬 수 없고 손쓸 방도가 없는 상태.</div>
+    <div><b style="color:var(--rust)">망가진 세계</b>오류가 나고 부품이 빠져 덜컹거리지만 형태가 남아 있어, 안간힘을 쓰면 고칠 여지가 있는 상태.</div>
+  </div>
+  <p>가장 어두운 이야기를 쓰는 작가들이 사실은 세상을 가장 고치고 싶어 하는 사람들이라는 역설입니다. 절망적인 미래는 포기 선언이 아니라 궤도를 바꿔 달라는 구조 요청으로 읽힙니다. <span class="src">팟캐스트 07 · 〈나가며〉</span></p>
+
+  <div class="idea-h"><img class="art" src="images/ico-eye.jpg" width="241" height="199" loading="lazy" alt="펼친 책 한가운데서 눈이 뜨이는 그림"><h3>2. 오웰이냐 헉슬리냐</h3></div>
+  <div class="vs">
+    <div><b>『1984』 조지 오웰</b>고통을 가해 통제한다. 우리가 증오하는 것이 우리를 망칠까 두려워했다.</div>
+    <div><b style="color:var(--rust)">『멋진 신세계』 올더스 헉슬리</b>즐길 거리를 쏟아부어 통제한다. 우리가 좋아서 매달리는 것이 우리를 망칠까 두려워했다.</div>
+  </div>
+  <p>미디어 비평가 닐 포스트먼은 『죽도록 즐기기』(Amusing Ourselves to Death)에서 둘을 견주고 헉슬리 쪽이 옳았다고 보았습니다. 책을 금지하는 사람은 없는데 숏폼과 알고리즘에 감각이 무뎌지고, 전쟁과 재난 소식마저 구경거리가 되는 지금을 떠올리게 합니다. <span class="src">팟캐스트 05 · 교보문고 출판사 리뷰</span></p>
+
+  <h3 style="font-size:22px; margin:36px 0 12px">3. 기술은 억압을 지우지 않고 모양을 바꾼다</h3>
+  <p>인공 자궁이 임신과 출산의 부담을 없애면 해방일까요. 책은 반대 가능성을 봅니다. "어차피 네 몸으로 낳는 것도 아닌데 왜 거부하느냐"는 새로운 압박이 생길 수 있다는 것. 기술의 발전은 상수이지만, 그것을 어떤 가치와 합의로 굴릴지는 사람의 몫으로 남습니다. <span class="src">팟캐스트 06 · 18장(본문 255쪽)</span></p>
+
+  <h3 style="font-size:22px; margin:36px 0 12px">4. 생존만으로는 모자라다</h3>
+  <p>문명이 무너진 뒤에 셰익스피어를 공연하는 유랑 극단은 사치일까요. 책은 혹한의 선사시대에 오히려 예술이 삶의 동력이었다는 학자들의 견해를 끌어와, 공연이 삶의 의미를 일깨우는 의례였다고 읽습니다. <span class="src">팟캐스트 05 · 3장(본문 45~46쪽)</span></p>
+
+  <p class="quote">“젠장, 아무것도 바꾸지 못하더라도 각자가 선 자리에서 재미있게 꿈꾸고 싸우면 좋겠습니다. 확신컨대, 그러다 보면 세상은 조금이라도 나아질 겁니다.”</p>
+  <p class="src">호세 무히카 전 우루과이 대통령 — 팟캐스트 정리본 10쪽에 인용. 팟캐스트는 이 말이 책의 결론과 서평에 함께 인용된다고 전합니다.</p>
+
+  <div class="card" style="margin-top:28px">
+    <h3>책에서 바로 찾아볼 대목</h3>
+    <p class="src">교보문고 '책 속으로'에 소개된 여덟 대목의 쪽수와 요지입니다. 토론에서 근거로 들기 좋습니다.</p>
+    <ul>
+      <li><b>7~8쪽 (들어가며)</b> SF 미학의 핵심은 경이감이 아니라 정교한 사고실험</li>
+      <li><b>45~46쪽 (3장)</b> 혹한의 환경이 오히려 예술의 동기가 되었다는 견해와 유랑 극단</li>
+      <li><b>58쪽 (4장)</b> 다나와 루퍼스의 혈연, 피부색이 섞여 온 역사</li>
+      <li><b>109쪽 (8장)</b> 과거를 직접 보고 와도 "증언만으로는 안 된다"는 반박이 이어지는 장면</li>
+      <li><b>140~141쪽 (10장)</b> 맨해튼 프로젝트에서 냉전, 한반도의 휴전까지. 더 센 무기로 전쟁을 막겠다는 발상의 실패</li>
+      <li><b>213~214쪽 (15장)</b> 갈등하는 문명은 우주로 나가기 전에 자멸한다는 추론과 초키</li>
+      <li><b>255쪽 (18장)</b> 인공 자궁이 낳을 수 있는 새로운 모성 압박</li>
+      <li><b>283~284쪽 (나가며)</b> 망가진 세계를 상상하는 작가들은 따뜻한 낙관주의자</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="ask"><div class="wrap">
+  <div class="eyebrow">06 · 작가와 나눌 이야기</div>
+  <h2>저자에게 직접 물어볼 수 있는 자리</h2>
+  <p class="lede">진행자가 저자 본인이라는 점이 이번 토론의 가장 큰 기회입니다. 책에 답이 적혀 있지 않은 것, 저자만 답할 수 있는 것을 묻는 편이 좋습니다. 묻고 싶은 질문에 표시해 두면 「내 메모」에 모입니다.</p>
+  <div id="qwrap"></div>
+
+  <div class="card" style="margin-top:34px">
+    <h3>내 발언을 준비하는 틀 (2분 분량)</h3>
+    <ol style="margin:.4em 0; padding-left:1.3em">
+      <li><b>고른 장</b> — "저는 ○장, 『○○』를 골랐습니다."</li>
+      <li><b>고른 까닭</b> — 내 삶이나 요즘 뉴스와 닿은 지점 한 가지.</li>
+      <li><b>붙잡은 문장</b> — 쪽수와 함께 한 대목.</li>
+      <li><b>내 생각</b> — 저자의 읽기에 동의하는 점, 그리고 걸리는 점 하나.</li>
+      <li><b>질문</b> — 저자에게, 또는 다른 참여자에게 하나.</li>
+    </ol>
+    <p class="src">2시간 토론에 여러 사람이 말하므로 한 번의 발언은 짧고 구체적일수록 좋습니다. 걸리는 점을 하나 넣으면 대화가 이어집니다.</p>
+  </div>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <div class="eyebrow">07 · 내 메모</div>
+  <h2>가져갈 한 장</h2>
+  <p class="lede">여기 적은 내용은 이 기기의 브라우저에만 저장됩니다. 인쇄하면 팟캐스트 원고를 뺀 나머지가 출력됩니다.</p>
+  <div class="grid2">
+    <div class="card"><h3>★ 내가 고른 장</h3><ul id="mystars"><li class="src">아직 고른 장이 없습니다. 목차에서 별표를 눌러 보세요.</li></ul></div>
+    <div class="card"><h3>✓ 묻고 싶은 질문</h3><ul id="myqs"><li class="src">아직 표시한 질문이 없습니다.</li></ul></div>
+  </div>
+  <label class="fl" for="n1">내가 고른 장에 대해 하고 싶은 말</label>
+  <textarea id="n1" data-note="talk" placeholder="고른 까닭, 붙잡은 문장(쪽수), 동의하는 점과 걸리는 점…"></textarea>
+  <label class="fl" for="n2">저자에게 묻고 싶은 것 (내 말로)</label>
+  <textarea id="n2" data-note="ask" placeholder="위 질문을 내 말로 고쳐 쓰거나, 나만의 질문을 적어 보세요."></textarea>
+  <label class="fl" for="n3">인생책 마니또 — 가져갈 책과 추천 사유</label>
+  <textarea id="n3" data-note="life" placeholder="책 제목 / 다음 독자에게 건네는 한마디"></textarea>
+  <p style="margin-top:16px"><button class="btn" onclick="window.print()">인쇄하기</button></p>
+</div></section>
+
+<section id="files" style="border-bottom:0"><div class="wrap">
+  <div class="eyebrow">08 · 자료</div>
+  <h2>이 페이지에 쓴 자료</h2>
+  <ul class="files card">
+    <li><b><a href="podcast.m4a">망가진_세계에서_SF를_읽는_이유.m4a</a></b><br><span class="src">팟캐스트 음성 · 약 22분 6초</span></li>
+    <li><b><a href="podcast-script.pdf">망가진 세계에서 우리는 팟캐스트 정리본.pdf</a></b><br><span class="src">팟캐스트 원고 정리본 · 11쪽 · 이 페이지에 전문 수록</span></li>
+    <li><b><a href="images/infographic.jpg">망가진_세계와_SF_독서.png</a></b><br><span class="src">한 장 요약 인포그래픽 · 머리 그림과 각 부의 아이콘은 여기서 잘라 썼습니다</span></li>
+    <li><b><a href="images/cover.jpg">책표지.jpg</a></b><br><span class="src">책표지 그림 · 「책과 저자」 맨 위에 넣었습니다</span></li>
+    <li><b><a href="notice.txt">텍스트-EEB5FC20AED7-1.txt</a></b><br><span class="src">고양시도서관센터 독서토론 안내 문자 · 일시, 장소, 준비사항, 책 교환 행사</span></li>
+    <li><b><a href="https://product.kyobobook.co.kr/detail/S000216986550" target="_blank" rel="noopener">교보문고 — 망가진 세계에서 우리는</a></b><br><span class="src">책 소개, 목차, 책 속으로, 작가정보, 출판사 리뷰 · 이 페이지에는 요약해 담았습니다</span></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">18편의 작품 설명과 이야깃거리, 저자에게 건넬 질문은 위 자료를 바탕으로 새로 정리한 것입니다. 책의 정확한 표현은 본문에서 확인해 주세요.</div></footer>
+
+<script>
+const WORKS = [
+ {n:1,p:1,q:"서양의 지배는 역사의 필연일까",a:"킴 스탠리 로빈슨",w:"『쌀과 소금의 시대』",k:"서구 중심주의",pod:1,
+  d:"14세기 흑사병이 유럽 인구를 거의 다 쓸어 갔다면 세계사는 어떻게 흘렀을까를 그린 대체 역사 소설입니다. 유럽이 비운 자리에서 이슬람과 중국, 인도 문명이 수백 년에 걸쳐 과학과 근대를 일구어 갑니다.",
+  t:["우리가 '보편'이라 여기는 것(민주주의, 과학, 달력, 옷차림) 가운데 서양이 이겼기 때문에 표준이 된 것은 무엇일까요?","근대는 누가 만들었어도 비슷한 모습이었을까요, 전혀 달랐을까요?","한국의 근대를 '따라잡기'로만 설명해 온 습관을 이 소설로 다시 보면?"]},
+ {n:2,p:1,q:"노인은 쓸모없는 존재인가",a:"존 스칼지",w:"『노인의 전쟁』",k:"노년",
+  d:"일흔다섯 살이 되어야 입대할 수 있는 우주 군대 이야기입니다. 노인들은 젊고 강하게 개조된 새 몸을 받고 전장으로 떠납니다. 책은 이 설정에서 노인의 존재 의미를 묻습니다.",
+  t:["소설 속 노인은 젊은 몸을 얻어야 쓸모가 생깁니다. 이것은 노인 존중일까요, 또 다른 노인 배제일까요?","살아온 세월과 기억은 어떤 쓸모가 있을까요? '쓸모'로 사람을 재는 물음 자체는 괜찮은가요?","초고령 사회로 들어선 한국에서 정년, 돌봄, 세대 갈등과 어떻게 이어질까요?"]},
+ {n:3,p:1,q:"세상이 몰락했는데 소설 따위가 뭐라고",a:"에밀리 세인트존 맨델",w:"『스테이션 일레븐』",k:"생존과 예술",pod:1,pg:"45~46쪽",
+  d:"치명적인 독감으로 문명이 무너지고 스무 해 뒤, 살아남은 이들의 마을을 돌며 셰익스피어를 공연하는 유랑 극단을 따라갑니다. 책은 선사시대의 혹한 속에서 예술이 삶의 동력이었다는 견해에 기대어 이 공연을 의례로 읽습니다.",
+  t:["팟캐스트의 B처럼 '배부른 소리'라고 느꼈나요? 생각이 바뀌었다면 어느 대목에서였나요?","코로나 시기에 나를 버티게 한 것은 무엇이었나요? 그것은 생존에 필요한 것이었나요?","도서관, 독서동아리, 축제는 위기 때 가장 먼저 줄이는 예산입니다. 이 장은 여기에 어떤 답을 주나요?"]},
+ {n:4,p:1,q:"인종은 과학적인 개념인가",a:"옥타비아 버틀러",w:"『킨』",k:"인종주의",pod:1,pg:"58쪽",
+  d:"1970년대를 사는 흑인 여성 다나가 19세기 미국 남부의 노예 농장으로 거듭 끌려갑니다. 불려 갈 때마다 목숨이 위태로운 백인 소년 루퍼스를 구해야 하는데, 그가 다나의 조상이기 때문입니다.",
+  t:["가해자를 살려야 내가 존재한다는 설정은 '순수한 핏줄'이라는 생각을 어떻게 무너뜨리나요?","인종이 과학의 범주가 아니라면, 왜 이렇게 힘이 셀까요?","단일 민족, 순혈, 다문화 같은 말이 오가는 한국에서 이 장은 무엇을 건드리나요?","가해와 피해가 한 가계 안에 얽혀 있을 때 역사를 어떻게 기억해야 할까요?"]},
+ {n:5,p:1,q:"영원히 살면 행복할까",a:"야마다 무네키",w:"『백년법』",k:"수명",
+  d:"늙지 않게 해 주는 시술이 널리 퍼진 일본이 배경입니다. 대신 시술을 받고 백 년이 지나면 삶을 마쳐야 한다는 법이 있고, 그 시행을 앞두고 사회가 흔들립니다.",
+  t:["아무도 늙지 않으면 자리, 일자리, 권력은 어떻게 다음 세대로 넘어갈까요?","백 년이라는 기한을 받아들일 수 있나요? 내 차례가 왔을 때도 같은 답일까요?","수명 연장 기술에 큰돈이 몰리는 지금, 누가 먼저 오래 살게 될까요?"]},
+ {n:6,p:1,q:"다름을 배척하고 순수에 집착하면",a:"다카노 가즈아키",w:"『제노사이드』",k:"집단 학살",
+  d:"아프리카 콩고에서 인류보다 뛰어난 지능을 지닌 아이가 태어나자 강대국이 제거 작전에 나섭니다. 용병, 신약을 만드는 일본의 대학원생, 워싱턴의 권력자들이 얽히는 스릴러입니다.",
+  t:["우리보다 뛰어난 존재를 만났을 때 인류의 첫 반응은 왜 제거일까요?","'신인류' 자리에 인공지능을 넣어 읽으면 어떤 이야기가 되나요?","학살은 괴물이 아니라 평범한 사람들이 저지른다는 점을 소설은 어떻게 보여 주나요? 오늘의 혐오 표현과는 어떻게 이어지나요?"]},
+ {n:7,p:2,q:"휴대전화 비밀번호를 꼭 지켜야 하는 이유",a:"코리 닥터로우",w:"『리틀 브라더』",k:"감시 사회",
+  d:"샌프란시스코에서 테러가 일어난 뒤 영문도 모른 채 붙잡혀 심문당한 열일곱 살 해커 마커스가, 안전을 내세워 도시 전체를 감시하는 국가에 기술로 맞서는 이야기입니다. 제목은 『1984』의 '빅 브라더'를 비튼 것입니다.",
+  t:["'숨길 게 없으면 괜찮다'는 말에 어떻게 답하겠습니까?","CCTV, 위치 기록, 출입 명부. 우리는 안전과 편리를 위해 무엇을 이미 내주었나요?","지금 나를 더 많이 아는 쪽은 국가일까요, 플랫폼 기업일까요?"]},
+ {n:8,p:2,q:"기록되지 않은 진실은 어떻게 역사가 되는가",a:"켄 리우",w:"「역사에 종지부를 찍은 사람들」",k:"역사와 증언",pg:"109쪽",
+  d:"과거의 한순간을 직접 가서 볼 수 있는 기술이 나오자, 한 부부 학자가 731부대 희생자의 유족들을 그 현장으로 보냅니다. 그런데 진실을 보고 온 뒤에 논란은 오히려 커집니다. 한국어판은 단편집 『종이 동물원』에 실려 있습니다.",
+  t:["직접 보고 온 사람의 말이 '사료가 없다'는 이유로 밀려납니다. 증언과 문서 가운데 무엇이 역사를 만드나요?","일본군 '위안부', 강제 동원 피해자들의 증언을 둘러싼 논쟁과 어떻게 겹치나요?","증언자가 세상을 떠난 뒤에는 누가, 어떻게 기억을 이어 가야 할까요?"]},
+ {n:9,p:2,q:"도시를 잡아먹는 도시",a:"필립 리브",w:"『모털 엔진』",k:"불평등",
+  d:"큰 전쟁으로 문명이 무너진 먼 미래, 거대한 바퀴 위에 올라탄 도시들이 황야를 달리며 작은 도시를 사냥해 삼킵니다. 런던 같은 큰 도시가 살아남으려면 계속 먹어야 하는 세계입니다.",
+  t:["큰 도시가 작은 도시의 사람과 자원을 빨아들이는 모습. 수도권 집중과 지방 소멸이 떠오르나요?","먹지 않으면 먹힌다는 논리는 어디에서 또 보이나요(기업, 입시, 부동산)?","도시 안에서도 위층과 아래층이 나뉩니다. 성장의 몫은 누구에게 돌아가나요?"]},
+ {n:10,p:2,q:"영원한 전쟁을 끝내려면",a:"조 홀드먼",w:"『영원한 전쟁』",k:"전쟁",pod:1,pg:"140~141쪽",
+  d:"베트남전 참전 군인이었던 작가가 그 경험을 외계 종족과의 우주 전쟁으로 옮긴 소설입니다. 빛에 가까운 속도로 이동하는 탓에 병사가 몇 해를 싸우는 동안 지구에서는 수백 년이 흐릅니다. 책은 여기서 맨해튼 프로젝트와 냉전, 한반도의 휴전으로 이야기를 넓힙니다.",
+  t:["더 센 무기가 평화를 가져온다는 믿음을 어떻게 생각하나요? 핵 억지론은 성공일까요, 실패일까요?","돌아온 병사에게 고향은 낯선 미래입니다. 전쟁을 겪은 세대와 그러지 않은 세대의 거리는 어떻게 좁힐까요?","저자는 전쟁을 막는 '안간힘'이 최선이라고 봅니다. 시민 한 사람이 할 수 있는 안간힘은 무엇일까요?","한국전쟁이 아직 끝나지 않았다는 사실을 평소에 얼마나 의식하나요?"]},
+ {n:11,p:2,q:"대정전을 두려워하라!",a:"마크 엘스베르크",w:"『블랙아웃』",k:"전력망",pod:1,
+  d:"한겨울 유럽의 전력망이 해킹으로 한꺼번에 꺼집니다. 난방, 수도, 주유, 통신, 병원이 차례로 멈추고 며칠 만에 사회가 무너져 가는 과정을 촘촘히 따라갑니다.",
+  t:["전기가 끊기면 우리 집은 며칠을 버틸까요? 가장 먼저 무너지는 것은 무엇일까요?","모든 것을 연결하고 똑똑하게 만들수록 편해지지만, 한 번에 무너질 위험도 커집니다. 효율과 회복력 가운데 무엇을 택해야 할까요?","데이터센터와 AI로 전기 수요가 늘어나는 지금, 이 소설은 무엇을 미리 보여 주나요?"]},
+ {n:12,p:2,q:"수돗물이 끊기면 생기는 일",a:"닐 셔스터먼·재러드 셔스터먼",w:"『드라이』",k:"물 부족",pod:1,
+  d:"오랜 가뭄 끝에 미국 캘리포니아 남부의 수도꼭지에서 물이 나오지 않게 됩니다. 평범한 동네가 며칠 사이에 어떻게 달라지는지, 십 대들의 눈으로 보여 주는 소설입니다.",
+  t:["이웃은 언제 위협이 될까요? 반대로 재난 때 서로 돕는 경우는 어떤 조건에서 생길까요?","기후 위기가 '북극곰'의 일이 아니라 수도꼭지의 일로 다가올 때 느낌이 어떻게 달라지나요?","11장과 나란히 읽으면, 문명은 얼마나 얇은 바닥 위에 서 있나요?"]},
+ {n:13,p:3,q:"AI 시대에 우리는 행복해질까",a:"장강명",w:"「저희도 운전 잘합니다」",k:"AI와 노동",pod:1,
+  d:"자율주행이 일상이 된 시대를 그린 단편으로, 18편 가운데 하나뿐인 한국 작품입니다. 책이 주목하는 것은 교통 시스템이 아니라, 누가 자동화의 방향을 정하고 그 변화의 비용이 누구에게 떠넘겨지는가입니다.",
+  t:["자동화로 사라지는 일, 새로 생기는 일, 그리고 눈에 띄지 않게 남는 일은 무엇일까요?","내 일에서 AI를 써 본 경험을 나눠 봅시다. 편해졌나요, 바빠졌나요, 불안해졌나요?","기술의 방향은 누가 정해야 할까요? 저자가 말해 온 과학기술의 '민주적 통제'는 어떻게 가능할까요?","제목의 '저희'는 누구일까요?"]},
+ {n:14,p:3,q:"타인의 생각을 읽을 수 있게 된다면",a:"코니 윌리스",w:"『크로스토크』",k:"초연결",
+  d:"연인끼리 서로의 감정을 느끼게 해 준다는 뇌 시술이 유행하는 가까운 미래. 통신 회사에 다니는 주인공이 시술을 받았다가 엉뚱한 사람의 생각이 들리기 시작하는 소동극입니다.",
+  t:["더 많이 연결되면 더 잘 이해하게 될까요? 메신저의 '읽음' 표시는 관계를 편하게 했나요?","남이 내 마음을 다 안다면 가장 먼저 잃는 것은 무엇일까요?","혼자 있을 권리, 말하지 않을 권리는 왜 필요한가요?"]},
+ {n:15,p:3,q:"외계인이 있을까요? 네, 바닷속에 있습니다!",a:"존 윈덤",w:"『초키』",k:"외계 지성",pg:"213~214쪽",
+  d:"소년 매슈가 보이지 않는 누군가와 이야기를 나누기 시작합니다. 부모는 상상 속 친구라 여기지만, '초키'는 아이가 알 수 없는 것들을 묻고 가르칩니다. 책은 여기서, 서로 갈등하는 문명은 우주를 건너기 전에 자멸할 테니 먼 길을 온 외계인은 마음 씀씀이가 남다를 것이라는 추론을 폅니다.",
+  t:["장 제목의 '바닷속'은 무엇을 가리키나요? 읽은 분이 먼저 설명해 주면 좋겠습니다.","외계인은 침략자일까요, 초키 같은 존재일까요? 우리가 떠올리는 외계인은 사실 우리 자신의 모습이 아닐까요?","우리와 전혀 다른 지능(동물, AI)을 우리는 지금 어떻게 대하고 있나요?"]},
+ {n:16,p:3,q:"인류가 지구를 떠나야 한다면",a:"닐 스티븐슨",w:"『세븐이브스』",k:"우주 이주",
+  d:"어느 날 달이 부서지고, 두 해 뒤면 그 파편이 지표를 불태울 것이라는 계산이 나옵니다. 인류는 국제우주정거장을 중심으로 방주를 꾸려 소수를 궤도로 올려 보냅니다.",
+  t:["누가 방주에 타야 할까요? 그 기준은 누가 정하나요?","화성 이주 같은 '지구 탈출' 구상과 '지구 고치기'는 서로 돕는 일일까요, 다투는 일일까요?","인류가 살아남는다는 것은 무엇이 살아남는다는 뜻일까요(유전자, 문화, 기억)? 3장과 이어 읽어 봅시다."]},
+ {n:17,p:3,q:"과거로 돌아가 역사를 바꿀 수 있다면",a:"스티븐 킹",w:"『11/22/63』",k:"시간 여행",
+  d:"고등학교 교사 제이크가 1958년으로 통하는 통로를 알게 되고, 1963년 11월 22일의 케네디 대통령 암살을 막으려 과거에서 몇 해를 살아갑니다. 〈나가며〉에서도 스티븐 킹은 망가진 세계를 바라지 않는 작가의 예로 다시 불려 나옵니다.",
+  t:["한국 현대사의 한 장면을 바꿀 수 있다면 어디로 가겠습니까? 그러면 정말 더 나아졌을까요?","한 사람의 선의로 역사를 고칠 수 있다는 생각은 어디가 위험한가요?","과거를 바꿀 수 없다면, 지금 바꿀 수 있는 것은 무엇일까요?"]},
+ {n:18,p:3,q:"누구를 위한 인공 자궁인가",a:"무라타 사야카",w:"『소멸 세계』",k:"재생산",pod:1,pg:"255쪽",
+  d:"인공 수정으로 아이를 얻는 것이 당연해져 부부 사이의 성관계가 금기가 된 세계입니다. 실험 도시에서는 남성도 인공 자궁으로 아이를 낳고, 모든 어른이 모든 아이의 '어머니'가 됩니다.",
+  t:["팟캐스트의 B는 해방이라 보았고 A는 새로운 강요를 보았습니다. 어느 쪽에 더 끌리나요?","저출생 대책이 쏟아지는 한국에서 '낳지 않을 자유'는 지켜지고 있나요?","가족, 사랑, 모성 가운데 타고난 것은 무엇이고 만들어진 것은 무엇일까요?","이 기술이 나온다면 누가 먼저 쓰고, 누가 쓰도록 떠밀릴까요?"]}
+];
+const PARTS = {1:["1부 리셋","우리 사회 무의식을 뒤집다"],2:["2부 폭로","현실을 드러내다"],3:["3부 실험","새로운 세계를 상상하다"]};
+const QS = [
+ ["이 책은 어떻게 만들어졌나",[
+  ["q1","열여덟 편은 어떤 기준으로 고르셨나요? 끝까지 고민하다 뺀 작품이 있다면 무엇인가요?","선정 과정은 책에 잘 드러나지 않아 저자만 답할 수 있습니다."],
+  ["q2","'리셋·폭로·실험'이라는 세 갈래는 처음부터 있었나요, 작품을 모은 뒤에 보였나요? 어느 부에 넣을지 가장 망설인 작품은요?","예를 들어 『스테이션 일레븐』은 재난 소설인데 폭로가 아니라 리셋에 있습니다."],
+  ["q3","한국 작품은 장강명 작가의 단편 하나입니다. 지금 한국 SF 가운데 열아홉 번째 장으로 넣고 싶은 작품이 있나요?",""],
+  ["q4","\"SF는 처음부터 STS SF였다\"는 말을 조금 더 풀어 주세요. STS와 거리가 먼 SF도 있지 않나요?","교보문고 출판사 리뷰에 인용된 저자의 말입니다."],
+  ["q5","SF의 핵심이 '경이감'이 아니라 '사고실험'이어야 한다고 쓰셨습니다. 경이감으로 읽는 독자는 무엇을 놓치나요?","〈들어가며〉 7~8쪽."]]],
+ ["제목과 태도",[
+  ["q6","왜 '파괴된'이나 '무너진'이 아니라 '망가진'인가요? 제목을 정할 때 다른 후보가 있었나요?","팟캐스트가 가장 무겁게 다룬 대목입니다."],
+  ["q7","작가들을 '따뜻한 낙관주의자'라고 부르셨습니다. 22년 동안 황우석 사태와 팬데믹을 취재한 기자로서 선생님 자신도 낙관주의자인가요?","〈나가며〉 283~284쪽."],
+  ["q8","디스토피아를 많이 읽으면 경각심보다 무력감이나 냉소가 커지지 않을까요? 그 둘을 가르는 것은 무엇이라고 보시나요?","책의 주장에 대한 정면 반론입니다."],
+  ["q9","포스트먼의 '헉슬리가 옳았다'에 동의하시나요? 숏폼에 익숙한 사람에게 292쪽짜리 책과 긴 소설을 권하는 일은 어떻게 가능할까요?",""]]],
+ ["기자 강양구에게",[
+  ["q10","10대에 SF를 읽으며 과학자를 꿈꾸셨다고 들었습니다. 그때 읽은 작품은 무엇이었고, 이 책에 그 흔적이 있나요?","작가정보에 나오는 이야기입니다."],
+  ["q11","현장을 취재하다가 'SF에서 이미 읽은 장면'이라고 느낀 순간이 있었나요? 반대로 SF가 전혀 내다보지 못한 일은요?",""],
+  ["q12","과학기술의 '민주적 통제'를 오래 말씀해 오셨습니다. AI처럼 빠르게 바뀌는 기술 앞에서 평범한 시민이 할 수 있는 통제는 무엇일까요?",""]]],
+ ["지금, 그리고 우리",[
+  ["q13","책이 나오고 일 년 반이 지났습니다. 그사이 AI를 둘러싼 풍경이 많이 달라졌는데, 13장을 지금 다시 쓴다면 무엇을 고치시겠어요?","출간일은 2025년 7월 10일입니다."],
+  ["q14","열여덟 편 가운데 지금 한국 사회가 가장 먼저 읽어야 할 한 편을 고른다면요? 선생님이 개인적으로 가장 아끼는 한 편과 같은가요?",""],
+  ["q15","상상이 '사회적 상상'으로 이어져야 한다고 하셨습니다. 독서동아리 같은 작은 모임은 그 과정에서 어떤 구실을 할 수 있을까요?","이 자리가 독서동아리 축제라는 점과 이어지는 질문입니다."],
+  ["q16","팟캐스트는 마지막에 '차가운 방정식'과 '무모한 상상력' 가운데 무엇이 더 절실한지 묻습니다. 생물학을 전공한 과학기자로서 어떻게 답하시겠어요?","팟캐스트 08."],
+  ["q17","청소년 추천 도서로 여러 번 선정되었습니다. 청소년에게 이 책에서 딱 한 장만 읽힌다면 어느 장인가요?",""]]]
+];
+
+const LS = {get(k,d){try{return JSON.parse(localStorage.getItem('mg_'+k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem('mg_'+k,JSON.stringify(v))}catch(e){}}};
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e};
+
+// D-day
+(function(){const d=new Date(2026,11,19), n=new Date(); n.setHours(0,0,0,0); const k=Math.round((d-n)/864e5);
+  $('#dday').textContent = k>0?`토론까지 ${k}일 남았습니다`:k===0?'오늘 14:30 — 토론 당일입니다':'토론이 끝났습니다 · 2026. 12. 19.';})();
+
+// checklists
+$$('.check').forEach(ul=>{const key='chk_'+ul.dataset.store, st=LS.get(key,{});
+  $$('input',ul).forEach(i=>{i.checked=!!st[i.dataset.k]; i.onchange=()=>{st[i.dataset.k]=i.checked; LS.set(key,st)}})});
+
+// works
+let stars = LS.get('stars',[]), filter='all';
+const list = $('#worklist');
+[1,2,3].forEach(p=>{
+  const h=el('div','part-h p'+p,`<img class="art" src="images/${['','st-reset','st-expose','st-experiment'][p]}.jpg" alt=""><h3>${PARTS[p][0]}</h3><span>${PARTS[p][1]}</span>`); h.dataset.p=p; list.append(h);
+  WORKS.filter(w=>w.p===p).forEach(w=>{
+    const d=el('details','work p'+p); d.dataset.n=w.n; d.dataset.p=p; d.dataset.pod=w.pod?1:0;
+    d.innerHTML=`<summary><span class="no">${String(w.n).padStart(2,'0')}</span><span class="q">${w.q}</span>
+      <span class="by">${w.a} ${w.w}<span class="chip">${w.k}</span>${w.pod?'<span class="chip">팟캐스트</span>':''}</span>
+      <button class="star" aria-pressed="false" aria-label="${w.n}장 고르기" title="내가 고른 장">★</button></summary>
+      <div class="body"><h4>어떤 작품인가</h4><p>${w.d}</p>
+      <h4>이런 이야기를 해 보면</h4><ul>${w.t.map(x=>`<li>${x}</li>`).join('')}</ul>
+      ${w.pg?`<h4>책에서 찾아볼 곳</h4><p>본문 ${w.pg}</p>`:''}</div>`;
+    $('.star',d).onclick=e=>{e.preventDefault(); stars=stars.includes(w.n)?stars.filter(x=>x!==w.n):[...stars,w.n].sort((a,b)=>a-b); LS.set('stars',stars); paint()};
+    list.append(d);
+  });
+});
+function paint(){
+  $$('.work').forEach(d=>{const n=+d.dataset.n, on=stars.includes(n); $('.star',d).setAttribute('aria-pressed',on);
+    const show = filter==='all'||filter===d.dataset.p||(filter==='pod'&&d.dataset.pod==='1')||(filter==='star'&&on); d.hidden=!show});
+  $$('.part-h').forEach(h=>{h.hidden=!$$(`.work[data-p="${h.dataset.p}"]`).some(d=>!d.hidden)});
+  const ms=$('#mystars'); ms.innerHTML = stars.length? stars.map(n=>{const w=WORKS[n-1]; return `<li><b>${String(n).padStart(2,'0')}</b> ${w.q}<br><span class="src">${w.a} ${w.w}${w.pg?' · 본문 '+w.pg:''}</span></li>`}).join('') : '<li class="src">아직 고른 장이 없습니다. 목차에서 별표를 눌러 보세요.</li>';
+}
+$$('.filters button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f; $$('.filters button[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b)); paint()});
+$('#openall').onclick=function(){const open=this.textContent==='모두 펼치기'; $$('.work').forEach(d=>d.open=open); this.textContent=open?'모두 접기':'모두 펼치기'};
+
+// questions
+let picked = LS.get('qs',[]);
+const qw=$('#qwrap');
+QS.forEach(([title,items])=>{const g=el('div','qgroup',`<h3>${title}</h3>`); const ul=el('ul','qlist');
+  items.forEach(([id,q,why])=>{const li=el('li',null,`<label><input type="checkbox" data-id="${id}"><span>${q}${why?`<small>${why}</small>`:''}</span></label>`); ul.append(li)});
+  g.append(ul); qw.append(g)});
+function paintQ(){const all=QS.flatMap(g=>g[1]); $$('#qwrap input').forEach(i=>i.checked=picked.includes(i.dataset.id));
+  $('#myqs').innerHTML = picked.length? all.filter(x=>picked.includes(x[0])).map(x=>`<li>${x[1]}</li>`).join('') : '<li class="src">아직 표시한 질문이 없습니다.</li>'}
+qw.onchange=e=>{const id=e.target.dataset.id; if(!id)return; picked=e.target.checked?[...picked,id]:picked.filter(x=>x!==id); LS.set('qs',picked); paintQ()};
+paint(); paintQ();
+
+// notes
+$$('textarea[data-note]').forEach(t=>{t.value=LS.get('note_'+t.dataset.note,''); t.oninput=()=>LS.set('note_'+t.dataset.note,t.value)});
+
+// podcast
+const au=$('#audio'), turns=$$('#ts [data-t]'), fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const seek=t=>{au.currentTime=t; au.play().catch(()=>{})};
+$$('#ts h3[data-t]').forEach(h=>{const b=el('button',null,`${h.dataset.title}<small>약 ${fmt(+h.dataset.t)}</small>`); b.onclick=()=>{seek(+h.dataset.t); h.scrollIntoView({block:'start'})}; $('#chapters').append(b)});
+$$('#ts .who').forEach(b=>b.onclick=()=>seek(+b.closest('[data-t]').dataset.t));
+$('#rate').onchange=e=>au.playbackRate=+e.target.value;
+$('#back15').onclick=()=>au.currentTime=Math.max(0,au.currentTime-15);
+$('#fwd15').onclick=()=>au.currentTime=au.currentTime+15;
+let cur=null;
+au.ontimeupdate=()=>{const t=au.currentTime; let c=null; for(const x of turns){ if(+x.dataset.t<=t) c=x; else break }
+  if(c&&c.tagName==='H3'){const i=turns.indexOf(c); c=turns[i+1]||c}
+  if(c!==cur){cur&&cur.classList.remove('now'); cur=c; if(c){c.classList.add('now'); if($('#follow').checked&&!au.paused) c.scrollIntoView({block:'center',behavior:'smooth'})}}};
+</script>
+</body>
+</html>
